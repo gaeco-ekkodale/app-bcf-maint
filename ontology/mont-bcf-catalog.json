@@ -1,0 +1,145 @@
+{
+  "$comment": "Single source of the bcfMaint guideline (mont-bcf.guideline) and of the BCF project extensions (USEC-001 2.8, BR-14). Codes are stable; labels are what BCF clients see.",
+  "version": "1.0.0",
+  "classification": {
+    "iri": "https://gaeco.ekkodale.com/ontology/mont#BcfTopicReference",
+    "code": "BcfTopicReference",
+    "name": "BCF Topic Reference",
+    "definition": "Link node of a BCF topic (maintenance request) of the bcfMaint BCF server to the building object it is about. Content, status, comments and persons stay in the BCF server (BR-01, BR-11)."
+  },
+  "properties": [
+    {
+      "local": "Name",
+      "iri": "https://gaeco.ekkodale.com/ontology/mont/BcfTopicReference/Name",
+      "name": "Name",
+      "type": "string",
+      "required": true,
+      "description": "Display name: the server_assigned_id of the topic (InstanceNaming: identifier ends with /Name)."
+    },
+    {
+      "local": "apiBaseUrl",
+      "iri": "https://gaeco.ekkodale.com/ontology/mont/BcfTopicReference/apiBaseUrl",
+      "name": "API Base URL",
+      "type": "string",
+      "required": true,
+      "description": "Base URL of the BCF API of the server holding the topic, e.g. https://bcf.example.com/bcf/3.0."
+    },
+    {
+      "local": "bcfVersion",
+      "iri": "https://gaeco.ekkodale.com/ontology/mont/BcfTopicReference/bcfVersion",
+      "name": "BCF Version",
+      "type": "string",
+      "required": true,
+      "description": "BCF API version, 3.0."
+    },
+    {
+      "local": "projectId",
+      "iri": "https://gaeco.ekkodale.com/ontology/mont/BcfTopicReference/projectId",
+      "name": "Project Id",
+      "type": "string",
+      "required": true,
+      "description": "project_id of the BCF project (one per platform building)."
+    },
+    {
+      "local": "topicGuid",
+      "iri": "https://gaeco.ekkodale.com/ontology/mont/BcfTopicReference/topicGuid",
+      "name": "Topic GUID",
+      "type": "string",
+      "required": true,
+      "description": "guid of the BCF topic (RFC 4122). The node id is UUIDv5 over it."
+    },
+    {
+      "local": "serverAssignedId",
+      "iri": "https://gaeco.ekkodale.com/ontology/mont/BcfTopicReference/serverAssignedId",
+      "name": "Server Assigned Id",
+      "type": "string",
+      "required": true,
+      "description": "Human readable, project-unique id of the topic (server_assigned_id)."
+    }
+  ],
+  "extensions": {
+    "topic_type": {
+      "name": "Anfrageart",
+      "items": [
+        { "code": "fault", "label": "Störung", "failure": true, "creates_order": true, "description": "Ausfall oder Fehlfunktion; erzeugt maint:FailureEvent und Zustand (BR-10)." },
+        { "code": "defect", "label": "Mangel", "failure": false, "creates_order": true, "description": "Mangel aus Planung, Abnahme oder Betrieb." },
+        { "code": "warranty", "label": "Gewährleistung", "failure": false, "creates_order": true, "description": "Gewährleistungsfall." },
+        { "code": "information", "label": "Information", "failure": false, "creates_order": false, "description": "Hinweis ohne Auftrag (A6)." }
+      ]
+    },
+    "topic_status": {
+      "name": "Status",
+      "items": [
+        { "code": "open", "label": "Offen", "initial": true, "open": true, "description": "Anfrage gestellt." },
+        { "code": "accepted", "label": "Angenommen", "open": true, "description": "Betreiber nimmt an: IfcTask + IfcProjectOrder (BR-03)." },
+        { "code": "rejected", "label": "Abgelehnt", "open": false, "description": "Betreiber lehnt ab." },
+        { "code": "in_progress", "label": "In Bearbeitung", "open": true, "description": "Dienstleister arbeitet." },
+        { "code": "done", "label": "Durchgeführt", "open": false, "description": "Rückmeldung mit Nachweis: maint:MaintenanceActivity (BR-08, BR-13)." },
+        { "code": "withdrawn", "label": "Zurückgenommen", "open": false, "description": "Anfrage oder Auftrag zurückgezogen; IfcTask/IfcProjectOrder storniert (BR-09)." },
+        { "code": "closed", "label": "Geschlossen", "open": false, "description": "Anfrage abgeschlossen." }
+      ]
+    },
+    "topic_label": {
+      "name": "Gewerk (Kostengruppe DIN 276)",
+      "items": [
+        { "code": "300", "label": "300 Bauwerk - Baukonstruktionen" },
+        { "code": "330", "label": "330 Türen, Tore, Fenster, Sonnenschutz" },
+        { "code": "400", "label": "400 Technische Anlagen" },
+        { "code": "410", "label": "410 Abwasser-, Wasser-, Gasanlagen" },
+        { "code": "420", "label": "420 Wärmeversorgungsanlagen" },
+        { "code": "430", "label": "430 Lufttechnische Anlagen" },
+        { "code": "434", "label": "434 Kälteanlagen" },
+        { "code": "440", "label": "440 Starkstromanlagen" },
+        { "code": "450", "label": "450 Fernmelde- und IT-Anlagen" },
+        { "code": "460", "label": "460 Förderanlagen" },
+        { "code": "470", "label": "470 Nutzungsspezifische Anlagen" },
+        { "code": "480", "label": "480 Gebäudeautomationssystem" },
+        { "code": "500", "label": "500 Außenanlagen" },
+        { "code": "550", "label": "550 Techn. Anl. in Außenanlagen" }
+      ]
+    },
+    "stage": {
+      "name": "Phase",
+      "items": [
+        { "code": "planning", "label": "Planung" },
+        { "code": "construction", "label": "Bau" },
+        { "code": "acceptance", "label": "Abnahme" },
+        { "code": "warranty", "label": "Gewährleistung" },
+        { "code": "operation", "label": "Betrieb" }
+      ]
+    },
+    "priority": {
+      "name": "Priorität",
+      "items": [
+        { "code": "low", "label": "Niedrig" },
+        { "code": "normal", "label": "Normal" },
+        { "code": "high", "label": "Hoch" },
+        { "code": "critical", "label": "Kritisch", "failed_state": true, "description": "Störung mit Priorität Kritisch: maint:FailedState statt maint:DegradedState." }
+      ]
+    }
+  },
+  "roles": {
+    "$comment": "Per-entity authorization (USEC-001 3). Statuses a role may set on a topic; actions it may perform.",
+    "operator": {
+      "name": "Betreiber / FM",
+      "statuses": ["accepted", "rejected", "withdrawn", "closed"],
+      "project_actions": ["update", "createTopic", "createDocument"],
+      "topic_actions": ["update", "updateBimSnippet", "updateRelatedTopics", "updateDocumentReferences", "updateFiles", "createComment", "createViewpoint", "delete"],
+      "comment_actions": ["update", "delete"]
+    },
+    "provider": {
+      "name": "Dienstleister",
+      "statuses": ["in_progress", "done"],
+      "project_actions": ["createTopic", "createDocument"],
+      "topic_actions": ["update", "updateDocumentReferences", "createComment", "createViewpoint"],
+      "comment_actions": ["update"]
+    },
+    "reporter": {
+      "name": "Nutzer / Melder",
+      "statuses": [],
+      "project_actions": ["createTopic", "createDocument"],
+      "topic_actions": ["createComment", "createViewpoint"],
+      "comment_actions": ["update"]
+    }
+  }
+}

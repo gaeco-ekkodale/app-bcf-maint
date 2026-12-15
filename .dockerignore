@@ -1,0 +1,14 @@
+# Server image (context: repository root). The client builds from Client/ with its own .dockerignore.
+**/bin/
+**/obj/
+**/node_modules/
+**/TestResults/
+Client/
+_docker/
+_pipeline/
+build/
+testdata/
+tools/
+.git/
+.claude/
+*.zip

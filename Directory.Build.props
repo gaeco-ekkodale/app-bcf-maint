@@ -1,0 +1,19 @@
+<Project>
+  <!-- Folder and naming schema: the .csproj is named like its folder; assembly, root namespace and NuGet ID
+       are Gaeco.<Module>.<Folder>, e.g. Server/Api/Api.csproj -> Gaeco.BcfMaint.Api. -->
+  <PropertyGroup>
+    <Module Condition="'$(Module)' == ''">BcfMaint</Module>
+    <AssemblyName>Gaeco.$(Module).$(MSBuildProjectName)</AssemblyName>
+    <RootNamespace>$(AssemblyName)</RootNamespace>
+    <PackageId>$(AssemblyName)</PackageId>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <!-- Public types are documented where it helps; missing XML comments are not an error. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+</Project>

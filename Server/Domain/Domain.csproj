@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Gaeco.Graph.Contracts" Version="[0.9.5-dev.3]" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Events\Events.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Single source of the extensions, the guideline and the role model (ontology/README.md). -->
+    <EmbeddedResource Include="..\..\ontology\mont-bcf-catalog.json" LogicalName="Gaeco.BcfMaint.Domain.mont-bcf-catalog.json" Link="Bcf\mont-bcf-catalog.json" />
+  </ItemGroup>
+
+</Project>

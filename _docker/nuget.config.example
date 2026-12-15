@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The NuGet config mounted into the local Docker build of the server as the "nugetconfig" secret
+  (docker-compose.override.yml). Copy this file to nuget.config; nuget.config is git-ignored.
+
+  Every source listed here has to be reachable AND authenticated: inside the build container a
+  single source NuGet cannot load fails the whole restore.
+
+  CI does not use this file: the pipelines build through Nuke and never read the compose secrets.
+-->
+<configuration>
+  <packageSources>
+    <clear />
+    <add key="nuget.org" value="https://api.nuget.org/v3/index.json" protocolVersion="3" />
+    <add key="gaeco" value="https://nuget.pkg.github.com/gaeco-ekkodale/index.json" />
+  </packageSources>
+  <packageSourceMapping>
+    <packageSource key="nuget.org">
+      <package pattern="*" />
+    </packageSource>
+    <packageSource key="gaeco">
+      <package pattern="Gaeco.*" />
+      <package pattern="Guideline.*" />
+    </packageSource>
+  </packageSourceMapping>
+  <packageSourceCredentials>
+    <gaeco>
+      <add key="Username" value="YOUR_GITHUB_USER" />
+      <add key="ClearTextPassword" value="REPLACE_WITH_A_GITHUB_TOKEN" />
+    </gaeco>
+  </packageSourceCredentials>
+</configuration>

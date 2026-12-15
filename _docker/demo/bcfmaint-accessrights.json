@@ -1,0 +1,354 @@
+{
+  "format": "gaeco.access-rights",
+  "version": 1,
+  "accessRights": [
+    {
+      "classificationId": "https://gaeco.ekkodale.com/ontology/mont#BcfTopicReference",
+      "propertyId": "https://gaeco.ekkodale.com/ontology/mont/BcfTopicReference/Name",
+      "name": "Name",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://gaeco.ekkodale.com/ontology/mont#BcfTopicReference",
+      "propertyId": "https://gaeco.ekkodale.com/ontology/mont/BcfTopicReference/apiBaseUrl",
+      "name": "API Base URL",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://gaeco.ekkodale.com/ontology/mont#BcfTopicReference",
+      "propertyId": "https://gaeco.ekkodale.com/ontology/mont/BcfTopicReference/bcfVersion",
+      "name": "BCF Version",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://gaeco.ekkodale.com/ontology/mont#BcfTopicReference",
+      "propertyId": "https://gaeco.ekkodale.com/ontology/mont/BcfTopicReference/projectId",
+      "name": "Project Id",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://gaeco.ekkodale.com/ontology/mont#BcfTopicReference",
+      "propertyId": "https://gaeco.ekkodale.com/ontology/mont/BcfTopicReference/topicGuid",
+      "name": "Topic GUID",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://gaeco.ekkodale.com/ontology/mont#BcfTopicReference",
+      "propertyId": "https://gaeco.ekkodale.com/ontology/mont/BcfTopicReference/serverAssignedId",
+      "name": "Server Assigned Id",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://gaeco.ekkodale.com/ontology/mont#BcfDocument",
+      "propertyId": "https://gaeco.ekkodale.com/ontology/mont/BcfDocument/Name",
+      "name": "Name",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://gaeco.ekkodale.com/ontology/mont#BcfDocument",
+      "propertyId": "https://gaeco.ekkodale.com/ontology/mont/BcfDocument/bucket",
+      "name": "Bucket",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://gaeco.ekkodale.com/ontology/mont#BcfDocument",
+      "propertyId": "https://gaeco.ekkodale.com/ontology/mont/BcfDocument/objectKey",
+      "name": "Object Key",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://gaeco.ekkodale.com/ontology/mont#BcfDocument",
+      "propertyId": "https://gaeco.ekkodale.com/ontology/mont/BcfDocument/mediaType",
+      "name": "Media Type",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://gaeco.ekkodale.com/ontology/mont#BcfDocument",
+      "propertyId": "https://gaeco.ekkodale.com/ontology/mont/BcfDocument/documentGuid",
+      "name": "Document GUID",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://spec.industrialontologies.org/ontology/maintenance/Maintenance/FailureEvent",
+      "propertyId": "https://gaeco.ekkodale.com/ontology/blink/FailureEvent/Name",
+      "name": "Name",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://spec.industrialontologies.org/ontology/maintenance/Maintenance/FailureEvent",
+      "propertyId": "https://gaeco.ekkodale.com/ontology/blink/FailureEvent/occurredAt",
+      "name": "occurred at",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://spec.industrialontologies.org/ontology/maintenance/Maintenance/FailedState",
+      "propertyId": "https://gaeco.ekkodale.com/ontology/blink/MaintenanceState/Name",
+      "name": "Name",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://spec.industrialontologies.org/ontology/maintenance/Maintenance/DegradedState",
+      "propertyId": "https://gaeco.ekkodale.com/ontology/blink/MaintenanceState/Name",
+      "name": "Name",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://spec.industrialontologies.org/ontology/maintenance/Maintenance/OperatingState",
+      "propertyId": "https://gaeco.ekkodale.com/ontology/blink/MaintenanceState/Name",
+      "name": "Name",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://spec.industrialontologies.org/ontology/maintenance/Maintenance/MaintenanceActivity",
+      "propertyId": "https://gaeco.ekkodale.com/ontology/blink/MaintenanceActivity/Name",
+      "name": "Name",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://spec.industrialontologies.org/ontology/maintenance/Maintenance/MaintenanceActivity",
+      "propertyId": "https://gaeco.ekkodale.com/ontology/blink/MaintenanceActivity/occurredAt",
+      "name": "occurred at",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTaskMAINTENANCE",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Description",
+      "name": "Description",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTaskMAINTENANCE",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/GlobalId",
+      "name": "Global ID",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTaskMAINTENANCE",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Identification",
+      "name": "Identification",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTaskMAINTENANCE",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/IsMilestone",
+      "name": "Is Milestone",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTaskMAINTENANCE",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/LongDescription",
+      "name": "Long Description",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTaskMAINTENANCE",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Name",
+      "name": "Name",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTaskMAINTENANCE",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/ObjectType",
+      "name": "Object Type",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTaskMAINTENANCE",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Priority",
+      "name": "Priority",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTaskMAINTENANCE",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Status",
+      "name": "Status",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTaskMAINTENANCE",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/WorkMethod",
+      "name": "Work Method",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTaskMAINTENANCE",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AssociatedActivity",
+      "name": "Associated Activity",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTaskMAINTENANCE",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AssociatedLocation",
+      "name": "Associated Location",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTaskMAINTENANCE",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/AssociatedProduct",
+      "name": "Associated Product",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTaskMAINTENANCE",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/MitigatedRiskConsequence",
+      "name": "Mitigated Risk Consequence",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTaskMAINTENANCE",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/MitigatedRiskLikelihood",
+      "name": "Mitigated Risk Likelihood",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTaskMAINTENANCE",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/MitigatedRiskSignificance",
+      "name": "Mitigated Risk Significance",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTaskMAINTENANCE",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/MitigationPlanned",
+      "name": "Mitigation Planned",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTaskMAINTENANCE",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/MitigationProposed",
+      "name": "Mitigation Proposed",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTaskMAINTENANCE",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/NatureOfRisk",
+      "name": "Nature of Risk",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTaskMAINTENANCE",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/RiskAssessmentMethodology",
+      "name": "Risk Assessment Methodology",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTaskMAINTENANCE",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/RiskName",
+      "name": "Risk Name",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTaskMAINTENANCE",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/RiskType",
+      "name": "Risk Type",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTaskMAINTENANCE",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/UnmitigatedRiskConsequence",
+      "name": "Unmitigated Risk Consequence",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTaskMAINTENANCE",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/UnmitigatedRiskLikelihood",
+      "name": "Unmitigated Risk Likelihood",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcTaskMAINTENANCE",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/UnmitigatedRiskSignificance",
+      "name": "Unmitigated Risk Significance",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcProjectOrderMAINTENANCEWORKORDER",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Description",
+      "name": "Description",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcProjectOrderMAINTENANCEWORKORDER",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/GlobalId",
+      "name": "Global ID",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcProjectOrderMAINTENANCEWORKORDER",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Identification",
+      "name": "Identification",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcProjectOrderMAINTENANCEWORKORDER",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/LongDescription",
+      "name": "Long Description",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcProjectOrderMAINTENANCEWORKORDER",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Name",
+      "name": "Name",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcProjectOrderMAINTENANCEWORKORDER",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/ObjectType",
+      "name": "Object Type",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcProjectOrderMAINTENANCEWORKORDER",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Status",
+      "name": "Status",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcProjectOrderMAINTENANCEWORKORDER",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/ContractualType",
+      "name": "Contractual Type",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcProjectOrderMAINTENANCEWORKORDER",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/FaultPriorityType",
+      "name": "Fault Priority Type",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcProjectOrderMAINTENANCEWORKORDER",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/IfNotAccomplished",
+      "name": "If Not Accomplished",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcProjectOrderMAINTENANCEWORKORDER",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/LocationPriorityType",
+      "name": "Location Priority Type",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcProjectOrderMAINTENANCEWORKORDER",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/MaintenanceType",
+      "name": "Maintenance Type",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcProjectOrderMAINTENANCEWORKORDER",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/ProductDescription",
+      "name": "Product Description",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcProjectOrderMAINTENANCEWORKORDER",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/ScheduledFrequency",
+      "name": "Schedule D Frequency",
+      "right": "Write"
+    },
+    {
+      "classificationId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcProjectOrderMAINTENANCEWORKORDER",
+      "propertyId": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/WorkTypeRequested",
+      "name": "Work Type Requested",
+      "right": "Write"
+    }
+  ]
+}

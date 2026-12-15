@@ -1,0 +1,43 @@
+# Secrets / keys
+*.pem
+*.key
+.env
+.env.*
+
+# Archives
+*.zip
+
+
+# Tooling
+.claude/
+.vs/
+.vscode/
+bin/
+obj/
+node_modules/
+!.env.example
+!.env.schema*.yaml
+
+# Server
+Server/NuGet.Config
+Server/**/TestResults/
+# Client (npm, Vite, vitest)
+Client/dist/
+Client/coverage/
+*.tsbuildinfo
+!Client/.env.mock
+
+# NUKE build output and Package CD artifacts
+/output
+/out
+.nuke/temp/
+_docker/*.zip
+_docker/docker-compose.local.yml
+_docker/volumes/
+_docker/.env
+nuget.config
+!/nuget.config
+!nuget.config.example
+
+# Python
+__pycache__/
