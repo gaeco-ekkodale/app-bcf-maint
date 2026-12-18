@@ -32,7 +32,7 @@ interface Props {
 }
 
 /**
- * Report a fault (or defect, warranty case, information) on an element (PBI 9997). Only values of the
+ * Report a fault (or defect, warranty case, information) on an element. Only values of the
  * project extensions can be chosen. The server creates the topic with a viewpoint referencing the
  * element (ifc_guid, or authoring_tool_id for nodes without IFC) and the optional snapshot. Before
  * sending, the form says what the report will write into the building graph.

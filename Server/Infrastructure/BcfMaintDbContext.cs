@@ -20,7 +20,7 @@ namespace Gaeco.BcfMaint.Infrastructure;
 
 /// <summary>
 /// Postgres of bcfMaint: the BCF entities (source of truth for content, status, comments, viewpoints
-/// and documents, BR-01), the outbox of graph changes (BR-12), the graphs of the assigned use cases
+/// and documents), the outbox of graph changes, the graphs of the assigned use cases
 /// (Gaeco.Graph.Projection), the use case names (Gaeco.UseCase.Projection) and the IFC models announced
 /// by the IFC importer.
 /// Binary content (snapshots, bitmaps, documents, BIM snippets) lies in gaeco-s3; only object keys here.

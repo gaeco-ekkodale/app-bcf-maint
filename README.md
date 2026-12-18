@@ -54,10 +54,15 @@ With the gaeco platform running locally (PlatformConfig Server in local mode), f
 | `start.bat models` | only uploads the models (`_docker/gaeco/`) |
 | `start.bat demo` | demo data: rights of the group Admin and seven requests in the demo use case |
 
+`start.bat demo` takes the stack's values from the `.env` of the gaeco repository and the helper
+`gaeco_demo` from its `demodata/lib`: set `GAECO_EXT_DIR` to the gaeco repository (default `../gaeco`,
+then `../gaeco-ext`).
+
 The channel picks the images of mode 1: `1` latest-dev, `2` latest-test, `3` latest, `4` the tags in
 `_docker/.env`. Missing arguments are asked for; modes 1 and 2 offer a clean start that deletes the
 app's data. A missing `_docker/.env` is created from `.env.example`. Before the first build copy
-`_docker/nuget.config.example` to `_docker/nuget.config` and enter a PAT for the gaeco feed.
+`_docker/nuget.config.example` to `_docker/nuget.config` and paste a GitHub token with `read:packages` (the
+`Gaeco.*` packages come from GitHub Packages).
 
 The app is `_docker/docker-compose.yml` plus `_docker/docker-compose.override.yml` (local ports, build
 from source). It stores files in the platform's S3 storage (`gaeco-s3`).

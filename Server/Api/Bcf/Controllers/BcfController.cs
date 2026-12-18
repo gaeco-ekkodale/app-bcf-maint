@@ -16,7 +16,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Gaeco.BcfMaint.Api.Bcf.Controllers;
 
 /// <summary>
-/// BCF API 3.0 (BR-15): implements every operation of the generated <see cref="BcfControllerBase"/>
+/// BCF API 3.0: implements every operation of the generated <see cref="BcfControllerBase"/>
 /// (spec/bcf-api-3.0.openapi.json). POST answers 201 (Foundation 1.5); errors use the Foundation format.
 /// </summary>
 [Authorize]

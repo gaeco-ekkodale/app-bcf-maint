@@ -29,10 +29,10 @@ import { btn, toneClass } from '../shared/buttons'
 import { Disclosure, ErrorBox, FactCards, Fields, FilePicker, Notice, Section, Spinner } from '../shared/ui'
 
 /**
- * A request (PBI 9998), content first: what happened at which object, and what it changed there in the
+ * A request, content first: what happened at which object, and what it changed there in the
  * building graph (state, order, maintenance activity). Below it the one next step the user's role can
- * take - accept, or report done with a proof (BR-08) - with its effect as confirmation; rejection and
- * withdrawal ask inline for a reason, stored as comment (BR-09). The flow, proofs, pictures, comments
+ * take - accept, or report done with a proof - with its effect as confirmation; rejection and
+ * withdrawal ask inline for a reason, stored as comment. The flow, proofs, pictures, comments
  * and history follow; ids and links sit behind "Technische Details".
  */
 export function TopicDetail({ useCase, project, topic: topicId, catalog }: { useCase: string; project: string; topic: string; catalog: Catalog }) {
@@ -66,7 +66,7 @@ export function TopicDetail({ useCase, project, topic: topicId, catalog }: { use
   const addComment = useMutation({ mutationFn: () => bcfApi.addComment(project, topicId, comment.trim()), onSuccess: () => { setComment(''); refresh() } })
   const changeStatus = useMutation({
     mutationFn: async ({ action, file, why }: { action: StatusAction; file?: File | null; why?: string; before: Map<string, string | undefined> }) => {
-      // Done needs the proof first (BR-08): one step for the user, two calls for the service.
+      // Done needs the proof first: one step for the user, two calls for the service.
       if (file) await bcfApi.uploadProof(project, topicId, file, 'Nachweis der Durchführung')
       return bcfApi.setStatus(project, topicId, action.label, why?.trim() || undefined)
     },

@@ -1,11 +1,11 @@
 {
-  "$comment": "Single source of the bcfMaint guideline (mont-bcf.guideline) and of the BCF project extensions (USEC-001 2.8, BR-14). Codes are stable; labels are what BCF clients see.",
+  "$comment": "Single source of the bcfMaint guideline (mont-bcf.guideline) and of the BCF project extensions. Codes are stable; labels are what BCF clients see.",
   "version": "1.0.0",
   "classification": {
     "iri": "https://gaeco.ekkodale.com/ontology/mont#BcfTopicReference",
     "code": "BcfTopicReference",
     "name": "BCF Topic Reference",
-    "definition": "Link node of a BCF topic (maintenance request) of the bcfMaint BCF server to the building object it is about. Content, status, comments and persons stay in the BCF server (BR-01, BR-11)."
+    "definition": "Link node of a BCF topic (maintenance request) of the bcfMaint BCF server to the building object it is about. Content, status, comments and persons stay in the BCF server."
   },
   "properties": [
     {
@@ -61,21 +61,21 @@
     "topic_type": {
       "name": "Anfrageart",
       "items": [
-        { "code": "fault", "label": "Störung", "failure": true, "creates_order": true, "description": "Ausfall oder Fehlfunktion; erzeugt maint:FailureEvent und Zustand (BR-10)." },
+        { "code": "fault", "label": "Störung", "failure": true, "creates_order": true, "description": "Ausfall oder Fehlfunktion; erzeugt maint:FailureEvent und Zustand." },
         { "code": "defect", "label": "Mangel", "failure": false, "creates_order": true, "description": "Mangel aus Planung, Abnahme oder Betrieb." },
         { "code": "warranty", "label": "Gewährleistung", "failure": false, "creates_order": true, "description": "Gewährleistungsfall." },
-        { "code": "information", "label": "Information", "failure": false, "creates_order": false, "description": "Hinweis ohne Auftrag (A6)." }
+        { "code": "information", "label": "Information", "failure": false, "creates_order": false, "description": "Hinweis ohne Auftrag." }
       ]
     },
     "topic_status": {
       "name": "Status",
       "items": [
         { "code": "open", "label": "Offen", "initial": true, "open": true, "description": "Anfrage gestellt." },
-        { "code": "accepted", "label": "Angenommen", "open": true, "description": "Betreiber nimmt an: IfcTask + IfcProjectOrder (BR-03)." },
+        { "code": "accepted", "label": "Angenommen", "open": true, "description": "Betreiber nimmt an: IfcTask + IfcProjectOrder." },
         { "code": "rejected", "label": "Abgelehnt", "open": false, "description": "Betreiber lehnt ab." },
         { "code": "in_progress", "label": "In Bearbeitung", "open": true, "description": "Dienstleister arbeitet." },
-        { "code": "done", "label": "Durchgeführt", "open": false, "description": "Rückmeldung mit Nachweis: maint:MaintenanceActivity (BR-08, BR-13)." },
-        { "code": "withdrawn", "label": "Zurückgenommen", "open": false, "description": "Anfrage oder Auftrag zurückgezogen; IfcTask/IfcProjectOrder storniert (BR-09)." },
+        { "code": "done", "label": "Durchgeführt", "open": false, "description": "Rückmeldung mit Nachweis: maint:MaintenanceActivity." },
+        { "code": "withdrawn", "label": "Zurückgenommen", "open": false, "description": "Anfrage oder Auftrag zurückgezogen; IfcTask/IfcProjectOrder storniert." },
         { "code": "closed", "label": "Geschlossen", "open": false, "description": "Anfrage abgeschlossen." }
       ]
     },
@@ -119,7 +119,7 @@
     }
   },
   "roles": {
-    "$comment": "Per-entity authorization (USEC-001 3). Statuses a role may set on a topic; actions it may perform.",
+    "$comment": "Per-entity authorization. Statuses a role may set on a topic; actions it may perform.",
     "operator": {
       "name": "Betreiber / FM",
       "statuses": ["accepted", "rejected", "withdrawn", "closed"],

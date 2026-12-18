@@ -30,8 +30,8 @@ const openTopic = (useCase: string, project: string, topic: string) => {
 }
 
 /**
- * Viewer "Tickets" (PBI 9999) in the PluginHost's viewer bar: the selected element, space, system or
- * building with its state as its requests tell it, the fault report on it (PBI 9997, 5.1 steps 1-2) as
+ * Viewer "Tickets" in the PluginHost's viewer bar: the selected element, space, system or
+ * building with its state as its requests tell it, the fault report on it as
  * the main action, and its requests, each opening the request in the app. The node is the host's selection,
  * looked up in its use case, or in the use cases assigned to bcfMaint when the selection names none.
  */

@@ -20,7 +20,7 @@ using FoundationVersion = Gaeco.BcfMaint.Api.Bcf.Generated.Foundation.Version;
 namespace Gaeco.BcfMaint.Api.Bcf.Controllers;
 
 /// <summary>
-/// OpenCDE Foundation API 1.1 (PBI 9985): versions, authentication discovery against the stack's
+/// OpenCDE Foundation API 1.1: versions, authentication discovery against the stack's
 /// Keycloak (authorization code grant with the public client <see cref="KeycloakOptions.BcfClientId"/>),
 /// current user. Dynamic client registration is not offered (<c>oauth2_dynamic_client_reg_url</c> null).
 /// </summary>

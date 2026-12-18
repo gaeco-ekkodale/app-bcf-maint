@@ -16,23 +16,23 @@
 <https://gaeco.ekkodale.com/ontology/mont-bcf>
     a owl:Ontology ;
     rdfs:label "mont BCF extension (bcfMaint)" ;
-    rdfs:comment "Links BCF topics (maintenance requests) of the bcfMaint BCF server to the building objects they are about, via CIDOC CRM P129 is about. Content, status, comments and persons stay in the BCF server (USEC-001 BR-01, BR-11)." ;
+    rdfs:comment "Links BCF topics (maintenance requests) of the bcfMaint BCF server to the building objects they are about, via CIDOC CRM P129 is about. Content, status, comments and persons stay in the BCF server." ;
     dcterms:source <https://github.com/buildingSMART/BCF-API/tree/release_3_0> ;
     dcterms:publisher "ekkodale GmbH" .
 
 mont:BcfTopicReference a rdfs:Class, owl:Class ;
     rdfs:subClassOf mont:DigitalResource ;
     rdfs:label "BCF Topic Reference" ;
-    rdfs:comment "Link node of a BCF topic (maintenance request) of the bcfMaint BCF server to the building object it is about. Content, status, comments and persons stay in the BCF server (BR-01, BR-11)." .
+    rdfs:comment "Link node of a BCF topic (maintenance request) of the bcfMaint BCF server to the building object it is about. Content, status, comments and persons stay in the BCF server." .
 
 mont:BcfDocument a rdfs:Class, owl:Class ;
     rdfs:subClassOf mont:DigitalResource ;
     rdfs:label "BCF Document" ;
-    rdfs:comment "A document of the bcfMaint Document Service, e.g. the proof of a done maintenance (USEC-001 9.5). The file lies in gaeco-s3; linked to the maintenance activity via mont:isAbout." .
+    rdfs:comment "A document of the bcfMaint Document Service, e.g. the proof of a done maintenance. The file lies in gaeco-s3; linked to the maintenance activity via mont:isAbout." .
 
 mont:BcfTopicTarget a owl:Class ;
     rdfs:label "BCF topic target" ;
-    rdfs:comment "Documentation of USEC-001 9.4.1: what a BCF topic may be about. The platform reads the explicit rdfs:range of mont:isAbout below, not this union." ;
+    rdfs:comment "Documentation: what a BCF topic may be about. The platform reads the explicit rdfs:range of mont:isAbout below, not this union." ;
     owl:equivalentClass [ a owl:Class ; owl:unionOf ( ifc:IfcElement ifc:IfcSpace ifc:IfcSystem ifc:IfcBuilding ibpdi:Building s223:Equipment ) ] .
 
 ### Datatype properties (values on the node, keys = guideline property identifiers)
@@ -97,7 +97,7 @@ mont:BcfTopicTarget a owl:Class ;
 # class is listed (see the generator for why not owl:unionOf).
 mont:isAbout a owl:ObjectProperty ;
     rdfs:label "is about" ;
-    rdfs:comment "Links a BCF topic reference to the element, space, system, building or 223P equipment it is about (USEC-001 9.4.1), and a BCF document to the maintenance activity it proves. To be treated as 'P129_is_about' of CIDOC CRM." ;
+    rdfs:comment "Links a BCF topic reference to the element, space, system, building or 223P equipment it is about, and a BCF document to the maintenance activity it proves. To be treated as 'P129_is_about' of CIDOC CRM." ;
     rdfs:domain mont:BcfTopicReference, mont:BcfDocument ;
     rdfs:range maint:MaintenanceActivity,
         s223:Actuator,

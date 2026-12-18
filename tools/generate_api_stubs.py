@@ -8,7 +8,7 @@
 # via any medium, is strictly prohibited except as expressly permitted
 # under that license.
 
-"""Regenerates the server stubs and models of bcfMaint from the pinned OpenAPI files (PBI 9984).
+"""Regenerates the server stubs and models of bcfMaint from the pinned OpenAPI files.
 
     python -I tools/generate_api_stubs.py
 

@@ -61,5 +61,5 @@ services:
 secrets:
   nugetconfig:
     # The NuGet config next to this file. Git-ignored, so create it from nuget.config.example once
-    # per clone. Nothing in CI is affected: the pipeline builds through Nuke and never reads this.
+    # per clone. CI does not read it.
     file: ./nuget.config

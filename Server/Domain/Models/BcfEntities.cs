@@ -11,7 +11,7 @@
 namespace Gaeco.BcfMaint.Domain.Models;
 
 /// <summary>
-/// A BCF project: one per platform building and use case (USEC-001 9.3, BR-06), created by the server.
+/// A BCF project: one per platform building and use case, created by the server.
 /// Its topics read and write the graph of that use case.
 /// </summary>
 public class BcfProject
@@ -27,7 +27,7 @@ public class BcfProject
 
     public string Name { get; set; } = string.Empty;
 
-    /// <summary>Prefix of server_assigned_id, e.g. BCF-HQ.</summary>
+    /// <summary>Prefix of server_assigned_id, e.g. BCF-MC.</summary>
     public string IdPrefix { get; set; } = "BCF";
 
     /// <summary>The last number handed out as server_assigned_id.</summary>
@@ -95,27 +95,27 @@ public class BcfTopic
 
     public List<Guid> RelatedTopics { get; set; } = [];
 
-    /// <summary>Set when the topic went to accepted (BR-08: done only after acceptance).</summary>
+    /// <summary>Set when the topic went to accepted (done only after acceptance).</summary>
     public DateTimeOffset? AcceptedAt { get; set; }
 
-    /// <summary>Set when the topic went to done: the report time = actual time of the activity (9.5).</summary>
+    /// <summary>Set when the topic went to done: the report time = actual time of the activity.</summary>
     public DateTimeOffset? DoneAt { get; set; }
 
     public DateTimeOffset? WithdrawnAt { get; set; }
 
-    /// <summary>DELETE marks the topic; nothing is removed (BR-09).</summary>
+    /// <summary>DELETE marks the topic; nothing is removed.</summary>
     public DateTimeOffset? DeletedAt { get; set; }
 
     /// <summary>The graph node the link node is about (element, space, system, building).</summary>
     public Guid? TargetNodeId { get; set; }
 
-    /// <summary>How the target was resolved: ifc_guid, authoring_tool_id, reference_link, building (E3).</summary>
+    /// <summary>How the target was resolved: ifc_guid, authoring_tool_id, reference_link, building.</summary>
     public string? TargetResolution { get; set; }
 
-    /// <summary>The failure state node set on the target (fault requests), for BR-13.</summary>
+    /// <summary>The failure state node set on the target (fault requests), to restore it once no fault request is open.</summary>
     public Guid? StateNodeId { get; set; }
 
-    /// <summary>The IfcTask of the order (written by bcfMaint or found from the maintenance app, A8).</summary>
+    /// <summary>The IfcTask of the order (written by bcfMaint or found from the maintenance app).</summary>
     public Guid? TaskNodeId { get; set; }
 
     /// <summary>
@@ -283,7 +283,7 @@ public sealed class BcfEventAction
 }
 
 /// <summary>
-/// A graph change waiting to be sent (BR-12, E6). Written in the same transaction as the BCF change;
+/// A graph change waiting to be sent. Written in the same transaction as the BCF change;
 /// the outbox dispatcher sends the changes of one <see cref="Group"/> as one change batch, in id order,
 /// and stamps <see cref="SentAt"/> and <see cref="BatchId"/>.
 /// </summary>

@@ -18,7 +18,7 @@ namespace Gaeco.BcfMaint.Api.Services;
 
 /// <summary>
 /// Applies the IFC files (<see cref="IfcFileEvent.Topic"/>) to <c>ifc_file</c>: the file references of
-/// files_information (PBI 9994). Upsert by key, delete by key on a tombstone. Files of every use case are
+/// files_information. Upsert by key, delete by key on a tombstone. Files of every use case are
 /// kept, so a use case assigned later has its files at once; a project reads those of its use case.
 /// </summary>
 public class ProjectionService(

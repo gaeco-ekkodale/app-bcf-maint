@@ -81,7 +81,7 @@ services:
       # BCF - public base URL (api_base_url of the versions service and the link nodes), role without a role.
       Bcf__PublicBaseUrl: https://bcfmaint.api.${DOMAIN}
       Bcf__DefaultRole: ${BCFMAINT_DEFAULT_ROLE}
-      # Maintenance - who writes IfcTask + IfcProjectOrder on acceptance: BcfMaint or MaintenanceApp (A8).
+      # Maintenance - who writes IfcTask + IfcProjectOrder on acceptance: BcfMaint or MaintenanceApp.
       Maintenance__OrderWriter: ${BCFMAINT_ORDER_WRITER}
     networks:
       - internal

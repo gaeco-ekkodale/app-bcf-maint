@@ -20,7 +20,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Gaeco.BcfMaint.Api.Services;
 
-/// <summary>How a topic found its graph object (USEC-001 2.5, BR-04, E3).</summary>
+/// <summary>How a topic found its graph object.</summary>
 public static class TargetResolution
 {
     public const string IfcGuid = "ifc_guid";
@@ -30,10 +30,10 @@ public static class TargetResolution
 }
 
 /// <summary>
-/// Writes the graph side of topics through the outbox (BR-05, BR-12): the link node on creation, the
+/// Writes the graph side of topics through the outbox: the link node on creation, the
 /// failure event and state of faults, the order on acceptance, the activity on done and the cancellation
 /// on withdrawal, into the use case of the topic's project. Resolves the graph object from the viewpoint components (ifc_guid = global_id,
-/// authoring_tool_id = gaeco node id), the reference links, and falls back to the building (E3).
+/// authoring_tool_id = gaeco node id), the reference links, and falls back to the building.
 /// </summary>
 public sealed partial class GraphLinkService(
     BcfContext context,
@@ -46,7 +46,7 @@ public sealed partial class GraphLinkService(
 {
     private const int Rank = 4;
 
-    /// <summary>Step 2-3: links a new topic and, for faults, writes failure event and state (BR-10).</summary>
+    /// <summary>Step 2-3: links a new topic and, for faults, writes failure event and state.</summary>
     public async Task OnCreatedAsync(BcfProject project, BcfTopic topic, IReadOnlyCollection<Components?> components,
         CancellationToken cancellationToken)
     {
@@ -54,7 +54,7 @@ public sealed partial class GraphLinkService(
         topic.TargetNodeId = target.NodeId;
         topic.TargetResolution = resolution;
         if (resolution == TargetResolution.Building)
-            logger.LogWarning("Topic {Topic} ({Id}): no element found from viewpoints or reference links; linked to building {Building} (E3).",
+            logger.LogWarning("Topic {Topic} ({Id}): no element found from viewpoints or reference links; linked to building {Building}.",
                 topic.Guid, topic.ServerAssignedId, target.NodeId);
 
         var link = Link(project, topic);
@@ -85,7 +85,7 @@ public sealed partial class GraphLinkService(
         outbox.Add(project.UseCaseId, planner.Retarget(topic.Guid, previous, target), context.User.Subject, topic.Guid);
     }
 
-    /// <summary>T3: accepted, done, withdrawn change the graph; the other statuses do not (2.8).</summary>
+    /// <summary>Accepted, done, withdrawn change the graph; the other statuses do not.</summary>
     public async Task OnStatusChangedAsync(BcfProject project, BcfTopic topic, string? fromCode, string toCode, CancellationToken cancellationToken)
     {
         if (fromCode == toCode || topic.TargetNodeId is not { } targetId)
@@ -110,7 +110,7 @@ public sealed partial class GraphLinkService(
             case StatusCode.Done:
             {
                 var proof = await ProofAsync(topic, cancellationToken)
-                            ?? throw Bcf.BcfException.BadRequest("Done requires a proof document (BR-08).");
+                            ?? throw Bcf.BcfException.BadRequest("Done requires a proof document.");
                 var task = topic.TaskNodeId ?? await TaskFromGraphAsync(project.UseCaseId, topic, cancellationToken);
                 topic.TaskNodeId = task;
                 var otherOpenFaults = await OtherOpenFaultsAsync(project, topic, targetId, cancellationToken);
@@ -188,7 +188,7 @@ public sealed partial class GraphLinkService(
         return [.. states.Where(s => s.ClassificationIdentifier == planner.Vocabulary.OperatingStateClass).Select(s => s.Id)];
     }
 
-    /// <summary>A8: the IfcTask a maintenance app linked from the link node via blink:requests.</summary>
+    /// <summary>The IfcTask a maintenance app linked from the link node via blink:requests.</summary>
     private async Task<Guid?> TaskFromGraphAsync(Guid useCase, BcfTopic topic, CancellationToken cancellationToken)
     {
         var edges = await projection.GetEdgesAsync(useCase, planner.Vocabulary.Requests, subjectId: BcfVocabulary.TopicNodeId(topic.Guid),
@@ -196,7 +196,7 @@ public sealed partial class GraphLinkService(
         return edges.Count > 0 ? edges[0].ObjectId : null;
     }
 
-    /// <summary>BR-13: another fault request on the same object of the same use case that is still open.</summary>
+    /// <summary>Another fault request on the same object of the same use case that is still open.</summary>
     private async Task<bool> OtherOpenFaultsAsync(BcfProject project, BcfTopic topic, Guid target, CancellationToken cancellationToken)
     {
         var faultTypes = context.Catalog.Extensions.TopicType.Items.Where(i => i.Failure).SelectMany(i => new[] { i.Label, i.Code }).ToList();

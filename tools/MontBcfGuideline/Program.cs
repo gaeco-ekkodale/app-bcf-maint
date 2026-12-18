@@ -8,13 +8,13 @@
 // via any medium, is strictly prohibited except as expressly permitted
 // under that license.
 
-// Generates the guidelines of bcfMaint (SchemaVersion 3.0, PBI 9980 and 9982):
+// Generates the guidelines of bcfMaint (SchemaVersion 3.0):
 //   _docker/gaeco/mont-bcf.guideline           mont:BcfTopicReference, mont:BcfDocument and the extension
 //                                          enumerations (topic type, status, label, stage, priority)
 //   _docker/gaeco/blink-maintenance.guideline  IOF Maintenance classes bcfMaint writes (failure event,
 //                                          states, maintenance activity) with their values
 // Usage: dotnet run -- [ontology folder]
-// Input is ontology/mont-bcf-catalog.json, the single source the server embeds (BR-14). Identifiers are
+// Input is ontology/mont-bcf-catalog.json, the single source the server embeds. Identifiers are
 // fixed, so a regenerated file upserts the same guideline in the GuidelineService. Pattern: BACtwin
 // tools/MontBactwinGuideline.
 using System.Text.Json;
@@ -46,7 +46,7 @@ bcf.Domain.Classifications.Add(link);
 const string Document = "https://gaeco.ekkodale.com/ontology/mont/BcfDocument/";
 var documentSet = PropertySet(bcf, "mont-bcf", "BCF Document");
 var document = Classification("https://gaeco.ekkodale.com/ontology/mont#BcfDocument", "BcfDocument", "BCF Document",
-    "A document of the bcfMaint Document Service, e.g. the proof of a done maintenance (USEC-001 9.5); the file lies in gaeco-s3. Subclass of mont:DigitalResource (mont-bcf.ttl).", version);
+    "A document of the bcfMaint Document Service, e.g. the proof of a done maintenance; the file lies in gaeco-s3. Subclass of mont:DigitalResource (mont-bcf.ttl).", version);
 sort = 0;
 foreach (var (local, name, description, required) in new[]
          {
@@ -59,8 +59,8 @@ foreach (var (local, name, description, required) in new[]
     document.ClassificationProperties.Add(StringProperty(bcf, "mont-bcf", documentSet, Document + local, name, description, required, sort++));
 bcf.Domain.Classifications.Add(document);
 
-// The extension value sets: the source of the project extensions (BR-14). They are no properties of the
-// link node - status, type etc. stay in the BCF server (BR-01) - so they are domain properties only.
+// The extension value sets: the source of the project extensions. They are no properties of the
+// link node - status, type etc. stay in the BCF server - so they are domain properties only.
 const string Extensions = "https://gaeco.ekkodale.com/ontology/mont/BcfTopic/";
 foreach (var (key, local) in new[] { ("topic_type", "topicType"), ("topic_status", "topicStatus"), ("topic_label", "topicLabel"), ("stage", "stage"), ("priority", "priority") })
 {
@@ -75,7 +75,7 @@ foreach (var (key, local) in new[] { ("topic_type", "topicType"), ("topic_status
     enumProperty.ID = id;
     enumProperty.Code = key;
     enumProperty.Name = list.GetProperty("name").GetString()!;
-    enumProperty.Description = $"BCF {key} of the bcfMaint project extensions (USEC-001 2.8). Not stored in the graph (BR-01).";
+    enumProperty.Description = $"BCF {key} of the bcfMaint project extensions. Not stored in the graph.";
     enumProperty.Definition = enumProperty.Description;
     bcf.Domain.Properties.Add(enumProperty);
 }
@@ -91,11 +91,11 @@ var blink = NewGuideline("blink-maintenance", "3e9a7c52-1b4d-4f86-a0c3-5d8e2f6b7
 var iofSet = PropertySet(blink, "blink-maintenance", "IOF Maintenance");
 foreach (var (code, name, definition, prefix, timed) in new[]
          {
-             ("FailureEvent", "Failure Event", "The event of a failure (IOF Maintenance 202601), written for a fault request (BR-10).", "FailureEvent", true),
+             ("FailureEvent", "Failure Event", "The event of a failure (IOF Maintenance 202601), written for a fault request.", "FailureEvent", true),
              ("FailedState", "Failed State", "Maintenance state: the item cannot perform its function (IOF Maintenance 202601).", "MaintenanceState", false),
              ("DegradedState", "Degraded State", "Maintenance state: the item performs its function with reduced quality (IOF Maintenance 202601).", "MaintenanceState", false),
              ("OperatingState", "Operating State", "Maintenance state: the item performs its function (IOF Maintenance 202601).", "MaintenanceState", false),
-             ("MaintenanceActivity", "Maintenance Activity", "An executed maintenance (IOF Maintenance 202601), written when a request is reported done (BR-08).", "MaintenanceActivity", true),
+             ("MaintenanceActivity", "Maintenance Activity", "An executed maintenance (IOF Maintenance 202601), written when a request is reported done.", "MaintenanceActivity", true),
          })
 {
     var classification = Classification(Iof + code, code, name, definition, version);
@@ -103,7 +103,7 @@ foreach (var (code, name, definition, prefix, timed) in new[]
         "Display name (InstanceNaming).", true, 0));
     if (timed)
         classification.ClassificationProperties.Add(StringProperty(blink, "blink-maintenance", iofSet, $"{Blink}{prefix}/occurredAt", "occurred at",
-            "ISO 8601 UTC; for the activity the time of the done report (USEC-001 9.5).", true, 1));
+            "ISO 8601 UTC; for the activity the time of the done report.", true, 1));
     blink.Domain.Classifications.Add(classification);
 }
 

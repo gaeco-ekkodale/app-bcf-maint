@@ -15,7 +15,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Gaeco.BcfMaint.Api.Services;
 
-/// <summary>Comment services (3.4) with per-entity authorization and viewpoint reference (PBI 9988).</summary>
+/// <summary>Comment services (3.4) with per-entity authorization and viewpoint reference.</summary>
 public sealed class CommentService(BcfContext context)
 {
     public const int TextLimit = 1024;
@@ -166,7 +166,7 @@ public sealed class CommentService(BcfContext context)
     };
 }
 
-/// <summary>Topic and comment events services (3.9, PBI 9992).</summary>
+/// <summary>Topic and comment events services (3.9).</summary>
 public sealed class EventService(BcfContext context)
 {
     private static readonly IReadOnlySet<string> TopicFilterable = new HashSet<string> { "topic_guid", "author", "type", "date" };

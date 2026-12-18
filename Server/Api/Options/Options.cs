@@ -86,7 +86,7 @@ public class KafkaOptions
 }
 
 /// <summary>
-/// Keycloak / Entra via Keycloak. Issuer and metadata URL are kept apart (local-e2e FINDINGS F1): inside
+/// Keycloak / Entra via Keycloak. Issuer and metadata URL are kept apart: inside
 /// docker the metadata/JWKS come from <c>http://keycloak-server:8080/realms/gaeco</c> while tokens carry
 /// the browser-facing issuer <c>http://localhost:9345/realms/gaeco</c>.
 /// </summary>
@@ -227,7 +227,7 @@ public class BcfOptions
     /// <summary>Users offered as assigned_to in the extensions, besides everyone who already wrote in a project.</summary>
     public List<string> Users { get; set; } = [];
 
-    /// <summary>Prefix of server_assigned_id; the project name's initials are appended (e.g. BCF-HQ-00012).</summary>
+    /// <summary>Prefix of server_assigned_id; the project name's initials are appended (e.g. BCF-MC-00012).</summary>
     [Required]
     public string IdPrefix { get; set; } = "BCF";
 

@@ -19,7 +19,7 @@ using Gaeco.Graph.Contracts;
 
 namespace Gaeco.BcfMaint.Api.Tests.Integration;
 
-/// <summary>A3 / T6 / PBI 9993: BCF-XML import with validation and graph link, export, roundtrip.</summary>
+/// <summary>BCF-XML import with validation and graph link, export, roundtrip.</summary>
 public sealed class BcfXmlTests : IAsyncLifetime
 {
     private readonly TestApp _app = new();
@@ -56,10 +56,10 @@ public sealed class BcfXmlTests : IAsyncLifetime
         var topics = await (await _app.As().GetAsync($"/bcf/3.0/projects/{_project}/topics")).JsonAsync();
         var byTitle = topics.EnumerateArray().ToDictionary(t => t.GetProperty("title").GetString()!, t => t);
         byTitle["Fensterdichtung undicht"].GetProperty("topic_status").GetString().ShouldBe("Angenommen");
-        byTitle["Raumklima Großraum zu warm"].GetProperty("topic_status").GetString().ShouldBe("In Bearbeitung");
+        byTitle["Raumklima Wartebereich zu warm"].GetProperty("topic_status").GetString().ShouldBe("In Bearbeitung");
         byTitle["Tür schließt nicht"].GetProperty("creation_author").GetString().ShouldBe("planer@example.com");
 
-        // T6: linked to the element of the ifc_guid; T7: 223P equipment via authoring_tool_id
+        // Linked to the element of the ifc_guid; 223P equipment via authoring_tool_id
         var links = (await _app.OutboxAsync()).Where(m => m.EventType == GraphEventTypes.RelationUpserted && m.Payload.Contains(BcfVocabulary.IsAbout)).ToList();
         links.ShouldContain(m => m.Payload.Contains(TestApp.Door.ToString()));
         links.ShouldContain(m => m.Payload.Contains(TestApp.Window.ToString()));

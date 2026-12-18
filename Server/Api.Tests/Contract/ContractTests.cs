@@ -17,7 +17,7 @@ using Gaeco.BcfMaint.Api.Tests.Integration;
 namespace Gaeco.BcfMaint.Api.Tests.Contract;
 
 /// <summary>
-/// T10 / PBI 10000: every operation of the pinned BCF API 3.0 and Foundation OpenAPI is called, and every
+/// Every operation of the pinned BCF API 3.0 and Foundation OpenAPI is called, and every
 /// JSON response is validated against the buildingSMART JSON schemas (GitHub, release_3_0 / v1.1).
 /// The test fails when an operation of the OpenAPI file is not exercised.
 /// </summary>
@@ -105,7 +105,7 @@ public sealed class ContractTests : IAsyncLifetime
         // Projects
         await Call(HttpMethod.Get, b, "/bcf/3.0/projects?includeAuthorization=true", null, HttpStatusCode.OK, "Project/project_GET.json", list: true);
         await Call(HttpMethod.Get, b + "/{project_id}", p, null, HttpStatusCode.OK, "Project/project_GET.json");
-        await Call(HttpMethod.Put, b + "/{project_id}", p, Json(new { name = "ekkodale Headquarter (BCF)" }), HttpStatusCode.OK, "Project/project_GET.json");
+        await Call(HttpMethod.Put, b + "/{project_id}", p, Json(new { name = "Medical Clinic (BCF)" }), HttpStatusCode.OK, "Project/project_GET.json");
         await Call(HttpMethod.Get, b + "/{project_id}/extensions", $"{p}/extensions", null, HttpStatusCode.OK, "Project/extensions_GET.json");
         await Call(HttpMethod.Get, b + "/{project_id}/files_information", $"{p}/files_information", null, HttpStatusCode.OK,
             "Collaboration/File/project_file_information.json", list: true);
@@ -146,7 +146,7 @@ public sealed class ContractTests : IAsyncLifetime
 
         // Files
         await Call(HttpMethod.Put, b + "/{project_id}/topics/{topic_id}/files", $"{t}/files",
-            Json(new[] { new { ifc_project = "1rqhtpJLX6rRbEvetmxT6w", filename = "Buero_Friedrichstrasse_gaeco_2.ifc", reference = TestApp.FileNode.ToString() } }),
+            Json(new[] { new { ifc_project = "3eM8WbY_59RR5TDWry5aRV", filename = "Clinic_Architectural.ifc", reference = TestApp.FileNode.ToString() } }),
             HttpStatusCode.OK, "Collaboration/File/file_GET.json", list: true);
         await Call(HttpMethod.Get, b + "/{project_id}/topics/{topic_id}/files", $"{t}/files", null, HttpStatusCode.OK, "Collaboration/File/file_GET.json", list: true);
 
@@ -172,12 +172,12 @@ public sealed class ContractTests : IAsyncLifetime
             snapshot = new { snapshot_type = "png", snapshot_data = Convert.ToBase64String(TestImages.Png) },
             components = new
             {
-                selection = new[] { new { ifc_guid = "2q4nLJ1rb158REUD0Q0Dq7" } },
-                coloring = new[] { new { color = "#ff0000", components = new[] { new { ifc_guid = "2q4nLJ1rb158REUD0Q0Dq7" } } } },
+                selection = new[] { new { ifc_guid = "1byTDaqS91rBnWJlv$nnIo" } },
+                coloring = new[] { new { color = "#ff0000", components = new[] { new { ifc_guid = "1byTDaqS91rBnWJlv$nnIo" } } } },
                 visibility = new
                 {
                     default_visibility = true,
-                    exceptions = new[] { new { ifc_guid = "3QhtCqLJDAuP8_3chsQQwq" } },
+                    exceptions = new[] { new { ifc_guid = "35QeWibpT4DfyH3NIf2o$C" } },
                     view_setup_hints = new { spaces_visible = false, space_boundaries_visible = false, openings_visible = true },
                 },
             },

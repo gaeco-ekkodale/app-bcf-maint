@@ -8,7 +8,7 @@
 # via any medium, is strictly prohibited except as expressly permitted
 # under that license.
 
-"""Prepares a running local gaeco stack for testing bcfMaint (local-e2e, PBI 9982).
+"""Prepares a running local gaeco stack for testing bcfMaint.
 
     python -I tools/seed-bcfmaint.py [rights] [verify]      (default: both)
 

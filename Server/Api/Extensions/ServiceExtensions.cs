@@ -25,7 +25,7 @@ public static class ServiceExtensions
     /// <summary>
     /// JWT bearer against Keycloak (stack authentication, Foundation OAuth2). Metadata/JWKS are fetched from
     /// <see cref="KeycloakOptions.ServerUrl"/>, the issuer is checked against <see cref="KeycloakOptions.Authority"/>,
-    /// and the token must name the service's client <see cref="KeycloakOptions.ClientId"/> in <c>aud</c>. 401/403 answer in the Foundation error format (E1).
+    /// and the token must name the service's client <see cref="KeycloakOptions.ClientId"/> in <c>aud</c>. 401/403 answer in the Foundation error format.
     /// With <paramref name="requireAuthentication"/> false every [Authorize] passes (tests, local experiments).
     /// </summary>
     public static IServiceCollection AddKeycloakAuthentication(this IServiceCollection services, IHostEnvironment environment,

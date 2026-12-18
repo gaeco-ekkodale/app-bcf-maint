@@ -20,7 +20,7 @@ namespace Gaeco.BcfMaint.Api.Messaging;
 
 /// <summary>
 /// Adds graph changes to the outbox, in the same unit of work as the BCF change. The caller's
-/// <c>SaveChangesAsync</c> commits both, so either both exist or neither (4.4, E6). The changes of one
+/// <c>SaveChangesAsync</c> commits both, so either both exist or neither. The changes of one
 /// call go out as one change batch.
 /// </summary>
 public sealed class OutboxWriter(BcfMaintDbContext db, AssignedUseCases useCases, TimeProvider clock)
@@ -94,7 +94,7 @@ public sealed class OutboxDispatcher(
     /// <summary>The most outbox messages read at once.</summary>
     private const int ReadSize = 500;
 
-    /// <summary>Sent outbox rows are kept this long for diagnostics (T9), then deleted.</summary>
+    /// <summary>Sent outbox rows are kept this long for diagnostics, then deleted.</summary>
     private static readonly TimeSpan Retention = TimeSpan.FromDays(30);
 
     private static readonly TimeSpan MaxRetryDelay = TimeSpan.FromSeconds(60);

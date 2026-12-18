@@ -32,9 +32,9 @@ type Tab = 'topics' | 'report' | 'extensions' | 'bcfxml'
 const nameOfUseCase = (useCase: UseCase) => useCase.name ?? `Use Case ${useCase.id.slice(0, 8)}`
 
 /**
- * Menu entry bcfMaint (PBI 9998): requests per use case and building (one BCF project each) with filters,
- * detail with status workflow, a report form, BCF-XML import/export (PBI 9993) and the value lists of the
- * project extensions for administrators (PBI 9986). The use case is one of those assigned to bcfMaint:
+ * Menu entry bcfMaint: requests per use case and building (one BCF project each) with filters,
+ * detail with status workflow, a report form, BCF-XML import/export and the value lists of the
+ * project extensions for administrators. The use case is one of those assigned to bcfMaint:
  * chosen by the user, or the only one. Deep link: ?use_case=<id>&project=<id>&topic=<guid> (used by the
  * viewer Tickets). The element picked for a new report becomes the host's selection, so its viewers show it.
  */
@@ -252,8 +252,8 @@ function Topics({ useCase, project, catalog, selected, notice, onSelect, onNew }
 }
 
 /**
- * New request from the app (PBI 9997): pick the element, space or system of the building - the same
- * report as from the node viewer tab Tickets. Without a pick the request hangs at the building (E3).
+ * New request from the app: pick the element, space or system of the building - the same
+ * report as from the node viewer tab Tickets. Without a pick the request hangs at the building.
  */
 function NewReport({ project, catalog, select, onCreated }: {
   project: string
@@ -324,7 +324,7 @@ function PickButton({ active, onClick, title, subtitle, tooltip }: { active: boo
   )
 }
 
-/** The value lists of the project extensions, as the bcfMaint guideline defines them (BR-14, PBI 9986). */
+/** The value lists of the project extensions, as the bcfMaint guideline defines them. */
 function ExtensionsView({ project, catalog }: { project: string; catalog: Catalog }) {
   const extensions = useQuery({ queryKey: ['extensions', project], queryFn: () => bcfApi.extensions(project) })
   return (
@@ -363,7 +363,7 @@ function ExtensionsView({ project, catalog }: { project: string; catalog: Catalo
   )
 }
 
-/** BCF-XML import (operators only: the file sets statuses and authors) and export for everybody (PBI 9993). */
+/** BCF-XML import (operators only: the file sets statuses and authors) and export for everybody. */
 function BcfXml({ project, canImport, importers }: { project: string; canImport: boolean; importers: string }) {
   const [file, setFile] = useState<File | null>(null)
   const importXml = useMutation({ mutationFn: () => bcfApi.importXml(project, file!) })

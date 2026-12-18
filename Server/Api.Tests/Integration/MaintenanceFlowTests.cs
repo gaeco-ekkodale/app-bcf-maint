@@ -16,7 +16,7 @@ using Gaeco.Graph.Contracts;
 
 namespace Gaeco.BcfMaint.Api.Tests.Integration;
 
-/// <summary>USEC-001 10.2: T1-T5, T7, T8, E3 through the BCF API, checked on the outbox (the graph side).</summary>
+/// <summary>The maintenance flow through the BCF API, checked on the outbox (the graph side).</summary>
 public sealed class MaintenanceFlowTests : IAsyncLifetime
 {
     private const string Maint = "https://spec.industrialontologies.org/ontology/maintenance/Maintenance/";
@@ -33,7 +33,7 @@ public sealed class MaintenanceFlowTests : IAsyncLifetime
 
     private string Topics => $"/bcf/3.0/projects/{_project}/topics";
 
-    private async Task<Guid> ReportFaultAsync(string ifcGuid = "2q4nLJ1rb158REUD0Q0Dq7", string priority = "Kritisch")
+    private async Task<Guid> ReportFaultAsync(string ifcGuid = "1byTDaqS91rBnWJlv$nnIo", string priority = "Kritisch")
     {
         var response = await _app.As("melder@test", "reporter").PostJsonAsync($"/api/projects/{_project}/reports", new
         {
@@ -76,7 +76,7 @@ public sealed class MaintenanceFlowTests : IAsyncLifetime
         message.EventType == GraphEventTypes.NodeUpserted ? Payload(message)["Classification"].GetString() : null;
 
     [Fact]
-    public async Task T1_fault_report_links_the_element_and_writes_failure_event_and_failed_state()
+    public async Task Fault_report_links_the_element_and_writes_failure_event_and_failed_state()
     {
         var topic = await ReportFaultAsync();
         var outbox = await _app.OutboxAsync(topic);
@@ -97,14 +97,14 @@ public sealed class MaintenanceFlowTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task T1_fault_with_normal_priority_degrades_the_element()
+    public async Task Fault_with_normal_priority_degrades_the_element()
     {
         var topic = await ReportFaultAsync(priority: "Normal");
         (await _app.OutboxAsync(topic)).Count(m => Classification(m) == Maint + "DegradedState").ShouldBe(1);
     }
 
     [Fact]
-    public async Task T2_acceptance_creates_exactly_one_task_and_order_even_when_repeated()
+    public async Task Acceptance_creates_exactly_one_task_and_order_even_when_repeated()
     {
         var topic = await ReportFaultAsync();
         (await SetStatusAsync(topic, "Angenommen")).StatusCode.ShouldBe(HttpStatusCode.OK);
@@ -122,7 +122,7 @@ public sealed class MaintenanceFlowTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task T3_done_with_proof_creates_one_activity_and_restores_operating_state()
+    public async Task Done_with_proof_creates_one_activity_and_restores_operating_state()
     {
         var topic = await ReportFaultAsync();
         await SetStatusAsync(topic, "Angenommen");
@@ -141,7 +141,7 @@ public sealed class MaintenanceFlowTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task BR13_another_open_fault_on_the_same_element_keeps_it_failed()
+    public async Task Another_open_fault_on_the_same_element_keeps_it_failed()
     {
         var first = await ReportFaultAsync();
         await ReportFaultAsync(); // second open fault, same door
@@ -153,13 +153,13 @@ public sealed class MaintenanceFlowTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task T4_done_without_proof_or_without_acceptance_is_rejected()
+    public async Task Done_without_proof_or_without_acceptance_is_rejected()
     {
         var topic = await ReportFaultAsync();
         await UploadProofAsync(topic);
         var withoutAcceptance = await SetStatusAsync(topic, "Durchgeführt", "provider");
         withoutAcceptance.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
-        (await withoutAcceptance.JsonAsync()).GetProperty("message").GetString()!.ShouldContain("E5");
+        (await withoutAcceptance.JsonAsync()).GetProperty("message").GetString()!.ShouldContain("requires a prior");
 
         var other = await ReportFaultAsync();
         await SetStatusAsync(other, "Angenommen");
@@ -191,7 +191,7 @@ public sealed class MaintenanceFlowTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task T5_withdrawal_cancels_task_and_order_and_deletes_nothing()
+    public async Task Withdrawal_cancels_task_and_order_and_deletes_nothing()
     {
         var topic = await ReportFaultAsync();
         await SetStatusAsync(topic, "Angenommen");
@@ -220,7 +220,7 @@ public sealed class MaintenanceFlowTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task T7_equipment_without_ifc_is_linked_via_authoring_tool_id()
+    public async Task Equipment_without_ifc_is_linked_via_authoring_tool_id()
     {
         var response = await _app.As().PostJsonAsync($"/api/projects/{_project}/reports", new
         {
@@ -237,7 +237,7 @@ public sealed class MaintenanceFlowTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task E3_unknown_element_falls_back_to_the_building()
+    public async Task Unknown_element_falls_back_to_the_building()
     {
         var response = await _app.As().PostJsonAsync(Topics, new { topic_type = "Mangel", title = "Irgendwo", reference_links = new[] { "https://example.com/x" } });
         response.StatusCode.ShouldBe(HttpStatusCode.Created);
@@ -247,7 +247,7 @@ public sealed class MaintenanceFlowTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task A2_viewpoint_added_later_moves_the_link_from_building_to_element()
+    public async Task Viewpoint_added_later_moves_the_link_from_building_to_element()
     {
         var created = await _app.As().PostJsonAsync(Topics, new { topic_type = "Mangel", title = "Fenster" });
         var topic = Guid.Parse((await created.JsonAsync()).GetProperty("guid").GetString()!);
@@ -258,7 +258,7 @@ public sealed class MaintenanceFlowTests : IAsyncLifetime
                 camera_view_point = new { x = 0, y = 0, z = 0 }, camera_direction = new { x = 1, y = 0, z = 0 },
                 camera_up_vector = new { x = 0, y = 0, z = 1 }, field_of_view = 60, aspect_ratio = 1,
             },
-            components = new { selection = new[] { new { ifc_guid = "3ZLJN37iz6fg7jhk10WbJ6" } } },
+            components = new { selection = new[] { new { ifc_guid = "0otfaO0qPDAhynjJ6DmgWH" } } },
         });
         viewpoint.StatusCode.ShouldBe(HttpStatusCode.Created, await viewpoint.Content.ReadAsStringAsync());
 
@@ -268,7 +268,7 @@ public sealed class MaintenanceFlowTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task T8_the_graph_holds_no_status_comment_or_person()
+    public async Task The_graph_holds_no_status_comment_or_person()
     {
         var topic = await ReportFaultAsync();
         await _app.As().PostJsonAsync($"{Topics}/{topic}/comments", new { comment = "Persönliche Notiz von Max Mustermann" });
@@ -285,7 +285,7 @@ public sealed class MaintenanceFlowTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task A6_information_is_accepted_without_order()
+    public async Task Information_is_accepted_without_order()
     {
         var created = await _app.As().PostJsonAsync(Topics, new { topic_type = "Information", title = "Hinweis" });
         var topic = Guid.Parse((await created.JsonAsync()).GetProperty("guid").GetString()!);
@@ -296,7 +296,7 @@ public sealed class MaintenanceFlowTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task T9_outbox_survives_a_kafka_outage_without_duplicates()
+    public async Task Outbox_survives_a_kafka_outage_without_duplicates()
     {
         var topic = await ReportFaultAsync();
         var pending = (await _app.OutboxAsync()).Count;
@@ -380,12 +380,12 @@ public sealed class MaintenanceFlowTests : IAsyncLifetime
     {
         var topic = await ReportFaultAsync();
         // reporters may not update files; an operator report attaches them
-        var response = await _app.As().PostJsonAsync($"/api/projects/{_project}/reports", new { title = "Wand nass", ifc_guid = "3QhtCqLJDAuP8_3chsQQwq", topic_type = "Mangel" });
+        var response = await _app.As().PostJsonAsync($"/api/projects/{_project}/reports", new { title = "Wand nass", ifc_guid = "35QeWibpT4DfyH3NIf2o$C", topic_type = "Mangel" });
         var operatorTopic = (await response.JsonAsync()).GetProperty("guid").GetString();
         var files = await (await _app.As().GetAsync($"{Topics}/{operatorTopic}/files")).JsonAsync();
         var file = files.EnumerateArray().ShouldHaveSingleItem();
-        file.GetProperty("ifc_project").GetString().ShouldBe("1rqhtpJLX6rRbEvetmxT6w");
-        file.GetProperty("filename").GetString().ShouldBe("Buero_Friedrichstrasse_gaeco_2.ifc");
+        file.GetProperty("ifc_project").GetString().ShouldBe("3eM8WbY_59RR5TDWry5aRV");
+        file.GetProperty("filename").GetString().ShouldBe("Clinic_Architectural.ifc");
         topic.ShouldNotBe(Guid.Empty);
     }
     [Fact]
@@ -395,7 +395,7 @@ public sealed class MaintenanceFlowTests : IAsyncLifetime
         _app.Graph.Edges.Add(new Domain.Models.ProjectedEdge { SubjectId = TestApp.IfcBuilding, PropertyUri = "https://gaeco.ekkodale.com/ontology/containsElement", ObjectId = TestApp.Door });
         var context = await (await _app.As().GetAsync($"/api/nodes/{TestApp.Door}/context")).JsonAsync();
         context.GetProperty("project_id").GetString().ShouldBe(_project);
-        context.GetProperty("ifc_global_id").GetString().ShouldBe("2q4nLJ1rb158REUD0Q0Dq7");
+        context.GetProperty("ifc_global_id").GetString().ShouldBe("1byTDaqS91rBnWJlv$nnIo");
     }
 
     [Fact]
@@ -405,22 +405,22 @@ public sealed class MaintenanceFlowTests : IAsyncLifetime
         _app.Graph.Edges.Add(new Domain.Models.ProjectedEdge { SubjectId = TestApp.IfcBuilding, PropertyUri = "https://gaeco.ekkodale.com/ontology/containsElement", ObjectId = TestApp.Door });
         _app.Graph.Edges.Add(new Domain.Models.ProjectedEdge { SubjectId = TestApp.IfcBuilding, PropertyUri = "https://gaeco.ekkodale.com/ontology/containsElement", ObjectId = TestApp.Window });
         var all = await (await _app.As().GetAsync($"/api/projects/{_project}/elements")).JsonAsync();
-        all.EnumerateArray().Select(e => e.GetProperty("name").GetString()).ShouldBe(["Tür 1", "Fenster 1", "ekkodale Headquarter"], ignoreOrder: true);
+        all.EnumerateArray().Select(e => e.GetProperty("name").GetString()).ShouldBe(["Tür 1", "Fenster 1", "Medical Clinic"], ignoreOrder: true);
         var doors = await (await _app.As().GetAsync($"/api/projects/{_project}/elements?q=door")).JsonAsync();
-        doors.EnumerateArray().ShouldHaveSingleItem().GetProperty("ifc_global_id").GetString().ShouldBe("2q4nLJ1rb158REUD0Q0Dq7");
+        doors.EnumerateArray().ShouldHaveSingleItem().GetProperty("ifc_global_id").GetString().ShouldBe("1byTDaqS91rBnWJlv$nnIo");
     }
 
     [Fact]
     public async Task Report_without_camera_keeps_the_ifc_guid_in_a_valid_viewpoint()
     {
-        var response = await _app.As().PostJsonAsync($"/api/projects/{_project}/reports", new { title = "Fenster klemmt", ifc_guid = "3ZLJN37iz6fg7jhk10WbJ6", topic_type = "Störung" });
+        var response = await _app.As().PostJsonAsync($"/api/projects/{_project}/reports", new { title = "Fenster klemmt", ifc_guid = "0otfaO0qPDAhynjJ6DmgWH", topic_type = "Störung" });
         response.StatusCode.ShouldBe(HttpStatusCode.Created, await response.Content.ReadAsStringAsync());
         var topic = (await response.JsonAsync()).GetProperty("guid").GetString();
         var viewpoints = await (await _app.As().GetAsync($"{Topics}/{topic}/viewpoints")).JsonAsync();
         var viewpoint = viewpoints.EnumerateArray().ShouldHaveSingleItem();
         viewpoint.TryGetProperty("perspective_camera", out _).ShouldBeTrue();
         var selection = await (await _app.As().GetAsync($"{Topics}/{topic}/viewpoints/{viewpoint.GetProperty("guid").GetString()}/selection")).JsonAsync();
-        selection.GetProperty("selection")[0].GetProperty("ifc_guid").GetString().ShouldBe("3ZLJN37iz6fg7jhk10WbJ6");
+        selection.GetProperty("selection")[0].GetProperty("ifc_guid").GetString().ShouldBe("0otfaO0qPDAhynjJ6DmgWH");
     }
 }
 

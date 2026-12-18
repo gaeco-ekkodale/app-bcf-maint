@@ -16,17 +16,17 @@ namespace Gaeco.BcfMaint.Domain.Bcf;
 /// <summary>The graph object a topic is about (element, space, system, building or 223P equipment).</summary>
 public sealed record GraphTarget(Guid NodeId, string Classification);
 
-/// <summary>What the link node says about the topic (USEC-001 6.2). No status, comment or person (BR-01, BR-11).</summary>
+/// <summary>What the link node says about the topic. No status, comment or person.</summary>
 public sealed record TopicLink(Guid TopicGuid, Guid ProjectId, string ServerAssignedId, string ApiBaseUrl, string BcfVersion = "3.0");
 
-/// <summary>The proof document of a done report (9.5).</summary>
+/// <summary>The proof document of a done report.</summary>
 public sealed record ProofDocument(Guid DocumentGuid, string Filename, string Bucket, string ObjectKey, string MediaType);
 
 /// <summary>
-/// Turns topic changes into inbox events (USEC-001 2.6, 2.8), sent as one change batch each. Pure and
+/// Turns topic changes into inbox events, sent as one change batch each. Pure and
 /// deterministic: every node id is UUIDv5 over the topic guid plus a role, so planning the same change
-/// twice yields the same events and the router upserts instead of duplicating (E4, BR-03, BR-08). Nothing
-/// is withdrawn except relations that a state change replaces (BR-09).
+/// twice yields the same events and the router upserts instead of duplicating. Nothing
+/// is withdrawn except relations that a state change replaces.
 /// </summary>
 public sealed class MaintenanceGraphPlanner(MaintenanceVocabulary vocabulary)
 {
@@ -39,7 +39,7 @@ public sealed class MaintenanceGraphPlanner(MaintenanceVocabulary vocabulary)
 
     public MaintenanceVocabulary Vocabulary => vocabulary;
 
-    /// <summary>Step 3 / A2 / A3: the link node and its mont:isAbout to the target.</summary>
+    /// <summary>Step 3: the link node and its mont:isAbout to the target.</summary>
     public IReadOnlyList<InboxEvent> Link(TopicLink link, GraphTarget target)
     {
         var node = BcfVocabulary.TopicNodeId(link.TopicGuid);
@@ -70,7 +70,7 @@ public sealed class MaintenanceGraphPlanner(MaintenanceVocabulary vocabulary)
     }
 
     /// <summary>
-    /// BR-10: a fault request creates a maint:FailureEvent and a failed or degraded state on the target.
+    /// A fault request creates a maint:FailureEvent and a failed or degraded state on the target.
     /// <paramref name="operatingStates"/>: operating states currently on the target, replaced by the new state.
     /// </summary>
     public IReadOnlyList<InboxEvent> Fault(TopicLink link, GraphTarget target, bool failed, DateTimeOffset reportedAt,
@@ -98,7 +98,7 @@ public sealed class MaintenanceGraphPlanner(MaintenanceVocabulary vocabulary)
     }
 
     /// <summary>
-    /// Step 5 / BR-03: acceptance creates exactly one IfcTask + IfcProjectOrder (typed
+    /// Step 5: acceptance creates exactly one IfcTask + IfcProjectOrder (typed
     /// maint:MaintenanceWorkOrderRecord via its class) and blink:requests from the link node.
     /// </summary>
     public IReadOnlyList<InboxEvent> Accept(TopicLink link, GraphTarget target)
@@ -127,7 +127,7 @@ public sealed class MaintenanceGraphPlanner(MaintenanceVocabulary vocabulary)
     }
 
     /// <summary>
-    /// Step 8 / BR-08 / BR-13: exactly one maint:MaintenanceActivity with the report time, blink:realizedBy
+    /// Step 8: exactly one maint:MaintenanceActivity with the report time, blink:realizedBy
     /// from the IfcTask, the proof as mont:BcfDocument isAbout the activity, and the state back to
     /// maint:OperatingState when no other open fault request is on the target.
     /// </summary>
@@ -186,7 +186,7 @@ public sealed class MaintenanceGraphPlanner(MaintenanceVocabulary vocabulary)
         return events;
     }
 
-    /// <summary>BR-09: withdrawal marks IfcTask and IfcProjectOrder as cancelled; nothing is deleted.</summary>
+    /// <summary>Withdrawal marks IfcTask and IfcProjectOrder as cancelled; nothing is deleted.</summary>
     public IReadOnlyList<InboxEvent> Withdraw(Guid topicGuid, Guid? task, bool ownsOrder)
     {
         if (task is not { } taskNode)

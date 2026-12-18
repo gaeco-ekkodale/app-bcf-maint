@@ -15,8 +15,9 @@ dotnet test Gaeco.BcfMaint.sln                           # from the repository r
 Migrations run at startup; a new one:
 `cd Server && dotnet tool restore && dotnet ef migrations add <Name> -p Infrastructure -s Api -o Migrations`.
 
-The `Gaeco.*` packages come from the gaeco feed (`nuget.config`); the Docker build gets it as the
-secret `_docker/nuget.config`.
+The `Gaeco.*` packages come from the gaeco feed (GitHub Packages, token with `read:packages`) in
+`_docker/nuget.config`: the Docker build gets it as the secret `nugetconfig`, a local restore with
+`dotnet restore --configfile _docker/nuget.config`.
 
 ## Client alone
 
@@ -37,9 +38,9 @@ with `ASPNETCORE_ENVIRONMENT=Development` and `Keycloak__RequireAuthentication=f
 |---|---|
 | `Server/Api.Tests` | unit tests; integration tests against an in-memory host (maintenance flow, assigned use cases, BCF-XML, concurrency); contract tests: every OpenAPI operation, responses validated against the JSON schemas in `spec/` |
 | `testdata/` | BCF-XML 3.0 and 2.1 samples, one invalid file per rejection rule, and the same cases for the API (`bcf-samples.json`); written by `python -I tools/make_testdata.py` |
-| `_docker/demo/` | the demo seed of `start.bat demo` (`seed.py`, `hq-requests.bcfzip`, `bcfmaint-accessrights.json`) |
+| `_docker/demo/` | the demo seed of `start.bat demo` (`seed.py`, `requests.bcfzip` written by `tools/make_testdata.py`, `bcfmaint-accessrights.json`) |
 | `tools/seed-bcfmaint.py` | `python -I tools/seed-bcfmaint.py [rights] [verify]`: Write class rules for the group Admin in use case `Demo` on every class bcfMaint writes; `verify` lists what the Access and Instance services know of the models |
-| `tools/e2e_local.py` | end-to-end run against the local platform: Foundation, fault report, acceptance, withdrawal, BCF-XML import, re-sent outbox. Reporting done needs a user with the role `bcf-provider` in `BCFMAINT_E2E_PROVIDER_USER` and `BCFMAINT_E2E_PROVIDER_PASSWORD` |
+| `tools/e2e_local.py` | end-to-end run against the local platform with the demo data (Medical Clinic): Foundation, fault report, acceptance, withdrawal, BCF-XML import, re-sent outbox. Reporting done needs a user with the role `bcf-provider` in `BCFMAINT_E2E_PROVIDER_USER` and `BCFMAINT_E2E_PROVIDER_PASSWORD` |
 | `tools/generate_api_stubs.py` | the server stubs from `spec/`: [../../spec/README.md](../../spec/README.md) |
 | `tools/generate_ontology.py`, `tools/MontBcfGuideline/` | the models in `_docker/gaeco/`: [../../ontology/README.md](../../ontology/README.md) |
 

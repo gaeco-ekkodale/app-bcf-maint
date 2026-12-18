@@ -18,7 +18,7 @@ namespace Gaeco.BcfMaint.Api.Bcf;
 /// <c>eq ne gt ge lt le and or not</c>, parentheses, <c>contains/startswith/endswith</c>,
 /// <c>field/any(x: x eq 'v')</c> for lists; <c>$orderby</c> with <c>asc/desc</c>; <c>$top</c>, <c>$skip</c>.
 /// Items are evaluated as field maps (string, DateTimeOffset, double, bool, list of strings).
-/// An unknown field, operator or malformed expression is a 400 (E2).
+/// An unknown field, operator or malformed expression is a 400.
 /// </summary>
 public static class OData
 {

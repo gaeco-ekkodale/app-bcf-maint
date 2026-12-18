@@ -19,7 +19,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Gaeco.BcfMaint.Api.Services;
 
 /// <summary>
-/// Document services (3.8): the proof documents of done reports (9.5) and any other file of a topic.
+/// Document services (3.8): the proof documents of done reports and any other file of a topic.
 /// Binary content in gaeco-s3; the document guid is what a document reference points at.
 /// </summary>
 public sealed class DocumentService(BcfContext context, IObjectStorage storage)
@@ -89,7 +89,7 @@ public sealed class DocumentService(BcfContext context, IObjectStorage storage)
         return (content, document.Filename);
     }
 
-    /// <summary>A presigned download URL for the MFE (UC-11 pattern).</summary>
+    /// <summary>A presigned download URL for the MFE, as for the IFC files.</summary>
     public async Task<PresignedUrl> PresignAsync(string projectId, string documentId, CancellationToken cancellationToken)
     {
         var project = await context.ProjectAsync(projectId, cancellationToken);
@@ -107,8 +107,8 @@ public sealed class DocumentService(BcfContext context, IObjectStorage storage)
 }
 
 /// <summary>
-/// files_information (3.3.1, PBI 9991): the IFC models of the building in the project's use case from the viewer-neutral file
-/// references of the IFC importer (<c>mont:IfcFileResource</c>, UC-11). ifc_project is the GlobalId of
+/// files_information (3.3.1): the IFC models of the building in the project's use case from the viewer-neutral file
+/// references of the IFC importer (<c>mont:IfcFileResource</c>). ifc_project is the GlobalId of
 /// the IfcProject the file reference is about.
 /// </summary>
 public sealed class FilesInformationService(BcfContext context, IIfcFileRepository files, IProjectionRepository projection)

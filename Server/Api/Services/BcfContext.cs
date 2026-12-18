@@ -129,7 +129,7 @@ public sealed class BcfContext(
         new(Catalog.Extensions.TopicStatus.Find(topic.TopicStatus)?.Code, topic.AcceptedAt is not null, hasProof);
 
     /// <summary>
-    /// The proofs of done reports (BR-08, A7): documents of a topic that the same topic references by
+    /// The proofs of done reports: documents of a topic that the same topic references by
     /// document_guid. A document of another topic is no proof, even when this topic references it.
     /// </summary>
     public IQueryable<BcfDocument> ProofDocuments() =>

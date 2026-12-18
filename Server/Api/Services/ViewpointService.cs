@@ -18,9 +18,9 @@ using Microsoft.EntityFrameworkCore;
 namespace Gaeco.BcfMaint.Api.Services;
 
 /// <summary>
-/// Viewpoint services (3.5, PBI 9989): cameras, lines, clipping planes, bitmaps, snapshot and components.
+/// Viewpoint services (3.5): cameras, lines, clipping planes, bitmaps, snapshot and components.
 /// Viewpoints are immutable (no PUT); snapshot and bitmaps lie in gaeco-s3. A viewpoint added to a topic
-/// that is linked to its building may give the link node its element (E3).
+/// that is linked to its building may give the link node its element.
 /// </summary>
 public sealed class ViewpointService(BcfContext context, IObjectStorage storage, GraphLinkService graphLink)
 {

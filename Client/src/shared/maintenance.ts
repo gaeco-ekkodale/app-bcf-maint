@@ -12,7 +12,7 @@ import type { Catalog, CatalogItem, NodeTicket, Project, Topic, TopicEvent } fro
 import { nextStatuses } from './status'
 
 /*
-  The maintenance flow of a request in the words of the use case (USEC-001 2.8, 5.1): what each step
+  The maintenance flow of a request in the words of the use case: what each step
   writes into the building graph - link, failure event and state, order, maintenance activity - by
   the same rules as the server's GraphLinkService. The graph itself is not read here; these texts say
   what bcfMaint writes there.
@@ -36,10 +36,10 @@ export const statusOf = (catalog: Catalog, topic: Pick<Topic, 'topic_status'>) =
 export const statusLabel = (catalog: Catalog, code: string) =>
   catalog.extensions.topic_status.items.find((i) => i.code === code)?.label ?? code
 
-/** A fault: reporting it writes a failure event and a state on its object (BR-10). */
+/** A fault: reporting it writes a failure event and a state on its object. */
 export const isFault = (catalog: Catalog, topic: Pick<Topic, 'topic_type'>) => typeOf(catalog, topic)?.failure === true
 
-/** Acceptance creates the maintenance order, except for information (A6); an unknown type does, like on the server. */
+/** Acceptance creates the maintenance order, except for information; an unknown type does, like on the server. */
 export const createsOrder = (catalog: Catalog, topic: Pick<Topic, 'topic_type'>) => typeOf(catalog, topic)?.creates_order !== false
 
 /** The state a fault sets on its object: "Ausgefallen" with a priority like Kritisch (FailedState), else "Beeinträchtigt". */
@@ -74,7 +74,7 @@ export type StepState = 'done' | 'current' | 'todo' | 'skipped'
 export type Step = { code: string; title: string; effects: string[]; state: StepState; date?: string }
 
 /**
- * The three steps of a request (USEC-001 5.1) and what each one writes into the building graph:
+ * The three steps of a request and what each one writes into the building graph:
  * reported -> link (fault: failure event and state), accepted -> order, done -> maintenance activity
  * with proof (fault: back in operation). Steps a rejected or withdrawn request never takes are skipped.
  */
@@ -153,7 +153,7 @@ const NEXT: Record<string, string> = {
 /**
  * The status changes the user can make now, the main one apart: what the server allows
  * (authorization.topic_status), plus "done" for a role that may report it on an accepted request -
- * the server offers it only once a proof is there (BR-08), the view uploads the proof in the same step.
+ * the server offers it only once a proof is there, the view uploads the proof in the same step.
  */
 export function statusActions(catalog: Catalog, topic: Topic): { primary?: StatusAction; secondary: StatusAction[] } {
   const current = statusOf(catalog, topic)

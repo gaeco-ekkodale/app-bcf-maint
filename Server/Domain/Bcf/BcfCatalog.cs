@@ -25,11 +25,11 @@ public sealed class CatalogItem
     [JsonPropertyName("description")]
     public string? Description { get; init; }
 
-    /// <summary>topic_type: creates a maint:FailureEvent and a state (BR-10).</summary>
+    /// <summary>topic_type: creates a maint:FailureEvent and a state.</summary>
     [JsonPropertyName("failure")]
     public bool Failure { get; init; }
 
-    /// <summary>topic_type: acceptance creates IfcTask + IfcProjectOrder (A6: not for information).</summary>
+    /// <summary>topic_type: acceptance creates IfcTask + IfcProjectOrder (not for information).</summary>
     [JsonPropertyName("creates_order")]
     public bool CreatesOrder { get; init; }
 
@@ -37,7 +37,7 @@ public sealed class CatalogItem
     [JsonPropertyName("initial")]
     public bool Initial { get; init; }
 
-    /// <summary>topic_status: the request is still open (BR-13 counts open fault requests).</summary>
+    /// <summary>topic_status: the request is still open (counts for open fault requests on an object).</summary>
     [JsonPropertyName("open")]
     public bool Open { get; init; }
 
@@ -120,7 +120,7 @@ public sealed class CatalogClassification
     public string? Definition { get; init; }
 }
 
-/// <summary>A role of the per-entity authorization (USEC-001 3).</summary>
+/// <summary>A role of the per-entity authorization.</summary>
 public sealed class CatalogRole
 {
     [JsonPropertyName("name")]
@@ -142,7 +142,7 @@ public sealed class CatalogRole
 
 /// <summary>
 /// The embedded <c>ontology/mont-bcf-catalog.json</c>: the single source of the bcfMaint guideline
-/// and of the project extensions (BR-14), plus the role model of the per-entity authorization.
+/// and of the project extensions, plus the role model of the per-entity authorization.
 /// </summary>
 public sealed class BcfCatalog
 {

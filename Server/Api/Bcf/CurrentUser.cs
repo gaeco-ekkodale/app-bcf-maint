@@ -28,7 +28,7 @@ public interface ICurrentUser
 /// Reads the user from the JWT: id = <c>preferred_username</c> (then email, sub), role from the client
 /// roles of <c>app-bcf-maint</c> (<c>resource_access</c>) and groups via <see cref="BcfOptions.RoleClaims"/>,
 /// otherwise <see cref="BcfOptions.DefaultRole"/>.
-/// Personal data stays here and in Postgres, never in the graph (BR-11).
+/// Personal data stays here and in Postgres, never in the graph.
 /// </summary>
 public sealed class CurrentUser(IHttpContextAccessor accessor, IOptions<BcfOptions> options, IOptions<KeycloakOptions> keycloak) : ICurrentUser
 {

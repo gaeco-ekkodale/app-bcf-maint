@@ -45,9 +45,9 @@ public sealed record ImportReport(
     [property: JsonPropertyName("warnings")] IReadOnlyList<string> Warnings);
 
 /// <summary>
-/// BCF-XML 3.0 and 2.1 import/export per project (A3, PBI 9993) with BimZen.Bcf.Core (MIT, no dependencies).
+/// BCF-XML 3.0 and 2.1 import/export per project with BimZen.Bcf.Core (MIT, no dependencies).
 /// Imported topics go through the same services as API topics: validation against the extensions, the
-/// status set, events and the graph link (T6). Each topic is its own transaction; an invalid topic is
+/// status set, events and the graph link. Each topic is its own transaction; an invalid topic is
 /// reported and the others are imported. The file sets statuses and authors, so only roles with the project
 /// action update (operators) import.
 /// Not carried by the library model and therefore not part of the roundtrip: viewpoint lines and bitmaps,

@@ -25,7 +25,7 @@ public sealed class AssignedUseCaseTests : IAsyncLifetime
     private static readonly Guid Other = Guid.Parse("9a1c2b3d-4e5f-4a6b-8c7d-0e1f2a3b4c5d");
     private static readonly Guid OtherBuilding = Guid.Parse("aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa");
 
-    private static readonly string Hq = $"ekkodale Headquarter ({TestApp.UseCase:D})";
+    private static readonly string Clinic = $"Medical Clinic ({TestApp.UseCase:D})";
 
     private readonly TestApp _app = new();
 
@@ -56,18 +56,18 @@ public sealed class AssignedUseCaseTests : IAsyncLifetime
     public async Task Only_the_buildings_of_assigned_use_cases_have_projects()
     {
         _app.UseCaseNames.Name(Other, "Demo");
-        (await ProjectsAsync()).Select(Name).ShouldBe([Hq]);
+        (await ProjectsAsync()).Select(Name).ShouldBe([Clinic]);
         (await _app.As().GetAsync($"/api/use-cases/{Other}/projects")).StatusCode.ShouldBe(HttpStatusCode.NotFound);
 
         _app.UseCases.Assign(TestApp.UseCase, Other);
-        (await ProjectsAsync()).Select(Name).ShouldBe([Hq, "Zweites Gebäude (Demo)"], ignoreOrder: true);
+        (await ProjectsAsync()).Select(Name).ShouldBe([Clinic, "Zweites Gebäude (Demo)"], ignoreOrder: true);
         (await ProjectsAsync($"/api/use-cases/{Other}/projects")).Select(Name).ShouldBe(["Zweites Gebäude (Demo)"]);
         var useCases = await (await _app.As().GetAsync("/api/use-cases")).JsonAsync();
         useCases.EnumerateArray().Select(u => Guid.Parse(u.GetProperty("id").GetString()!)).ShouldBe([TestApp.UseCase, Other], ignoreOrder: true);
 
         var other = await OtherProjectAsync();
         _app.UseCases.Assign(TestApp.UseCase);
-        (await ProjectsAsync()).Select(Name).ShouldBe([Hq]);
+        (await ProjectsAsync()).Select(Name).ShouldBe([Clinic]);
         (await _app.As().GetAsync($"/bcf/3.0/projects/{other}")).StatusCode.ShouldBe(HttpStatusCode.NotFound);
     }
 
@@ -75,10 +75,10 @@ public sealed class AssignedUseCaseTests : IAsyncLifetime
     public async Task A_project_is_named_after_its_building_and_use_case_once_its_name_is_known()
     {
         _app.UseCases.Assign(TestApp.UseCase, Other);
-        (await ProjectsAsync()).Select(Name).ShouldBe([Hq, $"Zweites Gebäude ({Other:D})"], ignoreOrder: true);
+        (await ProjectsAsync()).Select(Name).ShouldBe([Clinic, $"Zweites Gebäude ({Other:D})"], ignoreOrder: true);
 
         _app.UseCaseNames.Name(Other, "Demo");
-        (await ProjectsAsync()).Select(Name).ShouldBe([Hq, "Zweites Gebäude (Demo)"], ignoreOrder: true);
+        (await ProjectsAsync()).Select(Name).ShouldBe([Clinic, "Zweites Gebäude (Demo)"], ignoreOrder: true);
     }
 
     [Fact]

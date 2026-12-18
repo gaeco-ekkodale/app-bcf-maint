@@ -65,8 +65,8 @@ public sealed class TopicWorkflowTests
     [InlineData("provider", StatusCode.Open, false, false, StatusCode.Accepted, WorkflowOutcome.Forbidden)]
     [InlineData("provider", StatusCode.Accepted, true, false, StatusCode.InProgress, WorkflowOutcome.Allowed)]
     [InlineData("provider", StatusCode.Open, false, false, StatusCode.InProgress, WorkflowOutcome.Invalid)]
-    [InlineData("provider", StatusCode.Accepted, true, false, StatusCode.Done, WorkflowOutcome.Invalid)] // A7
-    [InlineData("provider", StatusCode.Open, false, true, StatusCode.Done, WorkflowOutcome.Invalid)] // E5
+    [InlineData("provider", StatusCode.Accepted, true, false, StatusCode.Done, WorkflowOutcome.Invalid)] // done without proof
+    [InlineData("provider", StatusCode.Open, false, true, StatusCode.Done, WorkflowOutcome.Invalid)] // done without acceptance
     [InlineData("provider", StatusCode.InProgress, true, true, StatusCode.Done, WorkflowOutcome.Allowed)]
     [InlineData("operator", StatusCode.Done, true, true, StatusCode.Closed, WorkflowOutcome.Allowed)]
     [InlineData("operator", StatusCode.Done, true, true, StatusCode.Withdrawn, WorkflowOutcome.Invalid)]

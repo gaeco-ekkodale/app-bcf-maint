@@ -157,31 +157,31 @@ public sealed class TestApp : WebApplicationFactory<Program>
             });
         }
 
-        Node(Building, "https://ibpdi.org/ontology/2.0/Building", "ekkodale Headquarter");
-        Node(IfcBuilding, ifc + "IfcBuilding", "ekkodale Headquarter", "1rqhtpJLX6rRbEvetmxT6x");
-        Node(Door, ifc + "IfcDoor", "Tür 1", "2q4nLJ1rb158REUD0Q0Dq7");
-        Node(Door2, ifc + "IfcDoor", "Tür 2", "2q4nLJ1rb158REUD0Q0DxU");
-        Node(Window, ifc + "IfcWindow", "Fenster 1", "3ZLJN37iz6fg7jhk10WbJ6");
-        Node(Space, ifc + "IfcSpace", "Großraum", "1Oye_LMvL4pfGuzsS9D0cU");
-        Node(Wall, ifc + "IfcWall", "Wand 1", "3QhtCqLJDAuP8_3chsQQwq");
+        Node(Building, "https://ibpdi.org/ontology/2.0/Building", "Medical Clinic");
+        Node(IfcBuilding, ifc + "IfcBuilding", "Medical Clinic", "3eM8WbY_59RR5TDWry5aRU");
+        Node(Door, ifc + "IfcDoor", "Tür 1", "1byTDaqS91rBnWJlv$nnIo");
+        Node(Door2, ifc + "IfcDoor", "Tür 2", "1byTDaqS91rBnWJlv$nn72");
+        Node(Window, ifc + "IfcWindow", "Fenster 1", "0otfaO0qPDAhynjJ6DmgWH");
+        Node(Space, ifc + "IfcSpace", "Wartebereich", "0ztdC3L1HAzhbhMHypqbH5");
+        Node(Wall, ifc + "IfcWall", "Wand 1", "35QeWibpT4DfyH3NIf2o$C");
         Node(Equipment, "http://data.ashrae.org/standard223#Equipment", "AHU-01");
-        Node(IfcProject, ifc + "IfcProject", "2018_01", "1rqhtpJLX6rRbEvetmxT6w");
-        Node(FileNode, "https://gaeco.ekkodale.com/ontology/mont#IfcFileResource", "Buero_Friedrichstrasse_gaeco_2.ifc");
+        Node(IfcProject, ifc + "IfcProject", "Project Number", "3eM8WbY_59RR5TDWry5aRV");
+        Node(FileNode, "https://gaeco.ekkodale.com/ontology/mont#IfcFileResource", "Clinic_Architectural.ifc");
         Graph.Edges.Add(new ProjectedEdge { SubjectId = FileNode, PropertyUri = "https://gaeco.ekkodale.com/ontology/mont#isAbout", ObjectId = IfcProject });
         db.IfcFiles.Add(new IfcFile
         {
-            Id = Guid.NewGuid(), UseCaseId = UseCase.ToString(), BuildingNodeId = Building, Name = "Buero_Friedrichstrasse_gaeco_2.ifc",
-            Trade = "Architektur", Bucket = "ifc", ObjectKey = "hq.ifc", FileNodeId = FileNode, UpdatedAt = DateTimeOffset.UtcNow,
+            Id = Guid.NewGuid(), UseCaseId = UseCase.ToString(), BuildingNodeId = Building, Name = "Clinic_Architectural.ifc",
+            Trade = "Architektur", Bucket = "ifc", ObjectKey = "clinic.ifc", FileNodeId = FileNode, UpdatedAt = DateTimeOffset.UtcNow,
         });
         await db.SaveChangesAsync();
     }
 
-    /// <summary>Seeds the graph and returns the project id of the HQ building.</summary>
+    /// <summary>Seeds the graph and returns the project id of the test building.</summary>
     public async Task<string> ProjectAsync()
     {
         await SeedGraphAsync();
         var projects = await As().GetFromJsonAsync<List<JsonElement>>("/bcf/3.0/projects");
-        return projects!.Single(p => p.GetProperty("name").GetString()!.StartsWith("ekkodale Headquarter (", StringComparison.Ordinal))
+        return projects!.Single(p => p.GetProperty("name").GetString()!.StartsWith("Medical Clinic (", StringComparison.Ordinal))
             .GetProperty("project_id").GetString()!;
     }
 
@@ -249,7 +249,7 @@ public sealed class InMemoryStorage : IObjectStorage
     public Task EnsureBucketAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
 }
 
-/// <summary>Records the batches the outbox sends; can be told to fail (Kafka outage, T9).</summary>
+/// <summary>Records the batches the outbox sends; can be told to fail (Kafka outage).</summary>
 public sealed class RecordingSender : IGraphChangeSender
 {
     public ConcurrentQueue<(IReadOnlyList<InboxEvent> Events, BatchCompleted Completed)> Batches { get; } = new();

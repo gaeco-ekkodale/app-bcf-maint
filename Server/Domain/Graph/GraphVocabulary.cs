@@ -12,8 +12,8 @@ namespace Gaeco.BcfMaint.Domain.Graph;
 
 /// <summary>
 /// The classification and relation identifiers the building tree is derived from. Bound from the
-/// <c>Graph</c> configuration section; the defaults are what the 2-Building use case of local-e2e
-/// carries (observed on the state topic, see Server/README.md).
+/// <c>Graph</c> configuration section; the defaults are the classes and relations
+/// of the platform ontologies.
 /// </summary>
 public sealed class GraphVocabulary
 {
@@ -57,7 +57,7 @@ public sealed class GraphVocabulary
     /// <summary>The operator's building code on the IBPDI building (Orts-BAS proposal).</summary>
     public string BuildingCodeProperty { get; set; } = "https://ibpdi.org/ontology/2.0/Building/BuildingCode";
 
-    /// <summary>Systems (Anlagen, USEC-001 9.4.1): IfcSystem and its subclasses.</summary>
+    /// <summary>Systems (Anlagen): IfcSystem and its subclasses.</summary>
     public List<string> SystemClasses { get; set; } =
     [
         Ifc + "IfcSystem",
@@ -69,7 +69,7 @@ public sealed class GraphVocabulary
         Ifc + "IfcZone",
     ];
 
-    /// <summary>Equipment without IFC (Schema2Graph, ASHRAE 223P), linked via authoring_tool_id (A4).</summary>
+    /// <summary>Equipment without IFC (Schema2Graph, ASHRAE 223P), linked via authoring_tool_id.</summary>
     public List<string> EquipmentClasses { get; set; } = ["http://data.ashrae.org/standard223#Equipment"];
 
     /// <summary>Relations from a container to its systems (IfcRelServicesBuildings, IfcRelAssignsToGroup).</summary>

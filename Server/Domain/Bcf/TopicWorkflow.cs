@@ -10,7 +10,7 @@
 
 namespace Gaeco.BcfMaint.Domain.Bcf;
 
-/// <summary>Status codes of the status set (USEC-001 2.8); the labels come from the catalog.</summary>
+/// <summary>Status codes of the status set; the labels come from the catalog.</summary>
 public static class StatusCode
 {
     public const string Open = "open";
@@ -26,7 +26,7 @@ public enum WorkflowOutcome
 {
     Allowed,
 
-    /// <summary>400: a value outside the extensions, or a rule of the status set (E2, E5, A7).</summary>
+    /// <summary>400: a value outside the extensions, or a rule of the status set.</summary>
     Invalid,
 
     /// <summary>403: the role may not set this status (per-entity authorization).</summary>
@@ -48,7 +48,7 @@ public sealed record WorkflowDecision(WorkflowOutcome Outcome, string? Message =
 public sealed record TopicState(string? StatusCode, bool Accepted, bool HasProofDocument);
 
 /// <summary>
-/// The rules of the status set (USEC-001 2.8, BR-06, BR-08, E2, E5, A7) and the role model of the
+/// The rules of the status set and the role model of the
 /// per-entity authorization (3). Pure, so the API, the BCF-XML import and the MFE share one truth.
 /// </summary>
 public sealed class TopicWorkflow(BcfCatalog catalog)
@@ -92,15 +92,15 @@ public sealed class TopicWorkflow(BcfCatalog catalog)
             StatusCode.InProgress when !current.Accepted =>
                 WorkflowDecision.Invalid($"'{Label(StatusCode.InProgress)}' requires an accepted request."),
             StatusCode.Done when !current.Accepted =>
-                WorkflowDecision.Invalid($"'{Label(StatusCode.Done)}' requires a prior '{Label(StatusCode.Accepted)}' (BR-08, E5)."),
+                WorkflowDecision.Invalid($"'{Label(StatusCode.Done)}' requires a prior '{Label(StatusCode.Accepted)}'."),
             StatusCode.Done when !current.HasProofDocument =>
                 WorkflowDecision.Invalid($"'{Label(StatusCode.Done)}' requires a proof document of this topic: upload it to this topic (POST documents) "
-                                         + "and reference it by document_guid; a document of another topic is no proof (BR-08, A7)."),
+                                         + "and reference it by document_guid; a document of another topic is no proof."),
             _ => WorkflowDecision.Allowed,
         };
     }
 
-    /// <summary>Checks a value against one extension list (E2). Null passes (the field is optional).</summary>
+    /// <summary>Checks a value against one extension list. Null passes (the field is optional).</summary>
     public static string? CheckValue(CatalogList list, string field, string? value) =>
         value is null || list.Find(value) is not null
             ? null

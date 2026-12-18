@@ -19,8 +19,8 @@ namespace Gaeco.BcfMaint.Api.Services;
 
 /// <summary>
 /// Topic services (3.2), BIM snippet (3.2.6/3.2.7), files header (3.3), related topics (3.6) and
-/// document references (3.7). Every write is validated against the extensions (BR-06, E2) and the
-/// status rules (BR-08, E5, A7), logged as topic events and mirrored to the graph via the outbox.
+/// document references (3.7). Every write is validated against the extensions and the
+/// status rules, logged as topic events and mirrored to the graph via the outbox.
 /// </summary>
 public sealed class TopicService(BcfContext context, GraphLinkService graphLink, IObjectStorage storage)
 {
@@ -143,7 +143,7 @@ public sealed class TopicService(BcfContext context, GraphLinkService graphLink,
     }
 
     /// <summary>
-    /// Changes only the status (MFE, withdrawal from gaeco with a comment, BR-09). The comment is
+    /// Changes only the status (MFE, withdrawal from gaeco with a comment). The comment is
     /// stored on the topic in the same transaction.
     /// </summary>
     public async Task<Topic_GET> SetStatusAsync(string projectId, string topicId, string status, string? comment, CancellationToken cancellationToken)
@@ -170,9 +170,9 @@ public sealed class TopicService(BcfContext context, GraphLinkService graphLink,
     }
 
     /// <summary>
-    /// BCF-XML import (A3): brings a new topic to the status of the file along the status set, so the graph
+    /// BCF-XML import: brings a new topic to the status of the file along the status set, so the graph
     /// gets the same changes as via the API (order on acceptance). Done is not importable without a proof
-    /// document and fails like via the API (BR-08, A7). The rules apply, the importer's role does not.
+    /// document and fails like via the API. The rules apply, the importer's role does not.
     /// </summary>
     public async Task ApplyImportedStatusAsync(BcfProject project, BcfTopic topic, string? status, CancellationToken cancellationToken)
     {
@@ -200,7 +200,7 @@ public sealed class TopicService(BcfContext context, GraphLinkService graphLink,
         await SaveAsync(cancellationToken);
     }
 
-    /// <summary>DELETE marks the topic as deleted and cancels its order; nothing is removed (BR-09).</summary>
+    /// <summary>DELETE marks the topic as deleted and cancels its order; nothing is removed.</summary>
     public async Task DeleteAsync(string version, string projectId, string topicId, CancellationToken cancellationToken)
     {
         var (project, topic) = await context.ProjectAndTopicAsync(version, projectId, topicId, cancellationToken);
@@ -492,7 +492,7 @@ public sealed class TopicService(BcfContext context, GraphLinkService graphLink,
             : new BcfEventAction { Type = $"{field}_updated", Value = after });
     }
 
-    /// <summary>Creating a topic produces events for all initially set fields (PBI 9992).</summary>
+    /// <summary>Creating a topic produces events for all initially set fields.</summary>
     private static List<BcfEventAction> InitialActions(BcfTopic topic)
     {
         var actions = new List<BcfEventAction>

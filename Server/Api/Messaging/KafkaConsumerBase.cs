@@ -32,7 +32,7 @@ public sealed record ConsumedMessage(
     bool IsReplay);
 
 /// <summary>
-/// Kafka consumer with checkpoints in the app database (pattern of ESG-KPI-Aggregator/IFC-Importer):
+/// Kafka consumer with checkpoints in the app database:
 /// the start position of every assigned partition comes from <see cref="ICheckpointRepository"/>,
 /// the checkpoint moves after each handled message, a failing message is retried (seek back).
 /// </summary>

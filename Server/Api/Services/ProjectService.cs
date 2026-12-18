@@ -19,7 +19,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Gaeco.BcfMaint.Api.Services;
 
 /// <summary>
-/// BCF projects (3.1) and project extensions (3.1.4, BR-06, BR-14). Project creation is not part of
+/// BCF projects (3.1) and project extensions (3.1.4). Project creation is not part of
 /// the API since BCF 1.0: the server keeps exactly one project per platform building and assigned use
 /// case, named after both, since a BCF client knows no use cases. The projects of use cases not assigned
 /// to bcfMaint are not listed.

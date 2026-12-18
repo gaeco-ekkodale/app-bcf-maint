@@ -17,7 +17,7 @@ using Microsoft.Extensions.Options;
 namespace Gaeco.BcfMaint.Api.Consumers;
 
 /// <summary>
-/// The IFC files of the IFC importer (<see cref="IfcFileEvent.Topic"/>, files_information, UC-11),
+/// The IFC files of the IFC importer (<see cref="IfcFileEvent.Topic"/>, files_information),
 /// into the table <c>ifc_file</c>. The graph itself comes from Gaeco.Graph.Projection.
 /// </summary>
 public sealed class IfcFileConsumer(

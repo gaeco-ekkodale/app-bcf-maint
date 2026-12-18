@@ -22,9 +22,9 @@
 ### IOF Maintenance 202601 / IOF Core (MIT) - the classes bcfMaint uses
 
 maint:MaintenanceActivity a owl:Class ; rdfs:label "Maintenance Activity" ;
-    rdfs:comment "A maintenance process that happened (BFO process). Written when a request is reported done; actual time = report time (USEC-001 9.5)." .
+    rdfs:comment "A maintenance process that happened (BFO process). Written when a request is reported done; actual time = report time." .
 maint:FailureEvent a owl:Class ; rdfs:label "Failure Event" ;
-    rdfs:comment "The event of a failure, written automatically for a fault request (BR-10)." .
+    rdfs:comment "The event of a failure, written automatically for a fault request." .
 maint:MaintenanceState a owl:Class ; rdfs:label "Maintenance State" .
 maint:FailedState a owl:Class ; rdfs:subClassOf maint:MaintenanceState ; rdfs:label "Failed State" .
 maint:DegradedState a owl:Class ; rdfs:subClassOf maint:MaintenanceState ; rdfs:label "Degraded State" .
@@ -32,7 +32,7 @@ maint:OperatingState a owl:Class ; rdfs:subClassOf maint:MaintenanceState ; rdfs
 maint:MaintenanceWorkOrderRecord a owl:Class ; rdfs:label "Maintenance Work Order Record" .
 core:MaintainableMaterialItem a owl:Class ; rdfs:label "Maintainable Material Item" .
 
-### IFC typing (BLINK proposals, USEC-001 2.6): class-level, so a node keeps one classification.
+### IFC typing (BLINK proposals): class-level, so a node keeps one classification.
 ifc:IfcProjectOrderMAINTENANCEWORKORDER rdfs:subClassOf maint:MaintenanceWorkOrderRecord .
 ifc:IfcTaskMAINTENANCE rdfs:subClassOf ifc:IfcTask .
 ifc:IfcElement rdfs:subClassOf core:MaintainableMaterialItem .
@@ -45,7 +45,7 @@ ifc:IfcElement rdfs:subClassOf core:MaintainableMaterialItem .
     rdfs:domain maint:FailedState, maint:DegradedState, maint:OperatingState .
 <https://gaeco.ekkodale.com/ontology/blink/MaintenanceActivity/Name> a owl:DatatypeProperty ; rdfs:label "Name" ; rdfs:domain maint:MaintenanceActivity .
 <https://gaeco.ekkodale.com/ontology/blink/MaintenanceActivity/occurredAt> a owl:DatatypeProperty ; rdfs:label "occurred at" ;
-    rdfs:comment "Actual time of the maintenance = time of the done report (USEC-001 9.5, NOTE-014 O3)." ; rdfs:domain maint:MaintenanceActivity .
+    rdfs:comment "Actual time of the maintenance = time of the done report." ; rdfs:domain maint:MaintenanceActivity .
 
 ### Object properties
 
@@ -78,7 +78,7 @@ maint:hasMaintenanceState a owl:ObjectProperty ;
 
 maint:initiates a owl:ObjectProperty ;
     rdfs:label "initiates" ;
-    rdfs:comment "A failure event initiates the failed/degraded state; a maintenance activity the operating state (NOTE-014 O5)." ;
+    rdfs:comment "A failure event initiates the failed/degraded state; a maintenance activity the operating state." ;
     rdfs:domain maint:FailureEvent, maint:MaintenanceActivity ;
     rdfs:range maint:FailedState, maint:DegradedState, maint:OperatingState .
 
@@ -112,13 +112,13 @@ bfo:BFO_0000057 a owl:ObjectProperty ;
 
 blink:requests a owl:ObjectProperty ;
     rdfs:label "requests" ;
-    rdfs:comment "BLINK: the BCF request (link node) requests the maintenance order (IfcTask) created on acceptance (USEC-001 BR-03)." ;
+    rdfs:comment "BLINK: the BCF request (link node) requests the maintenance order (IfcTask) created on acceptance." ;
     rdfs:domain mont:BcfTopicReference ;
     rdfs:range ifc:IfcTaskMAINTENANCE .
 
 blink:realizedBy a owl:ObjectProperty ;
     rdfs:label "realized by" ;
-    rdfs:comment "BLINK: the planned task is realized by the executed maintenance activity (NOTE-014 O6, USEC-001 BR-08)." ;
+    rdfs:comment "BLINK: the planned task is realized by the executed maintenance activity." ;
     rdfs:domain ifc:IfcTaskMAINTENANCE ;
     rdfs:range maint:MaintenanceActivity .
 

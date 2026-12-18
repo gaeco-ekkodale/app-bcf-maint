@@ -8,27 +8,27 @@
 # via any medium, is strictly prohibited except as expressly permitted
 # under that license.
 
-"""Generates the bcfMaint ontologies (PBI 9981, 9982). Standard library only.
+"""Generates the bcfMaint ontologies. Standard library only.
 
-    python -I tools/generate_ontology.py                                  # compact (needs AB#9973)
+    python -I tools/generate_ontology.py                                  # compact (needs the IFC class hierarchy)
     python -I tools/generate_ontology.py --explicit <ifc4_3.guideline>    # every IFC subclass listed
 
 Output:
 
-    _docker/gaeco/mont-bcf.ttl           mont:BcfTopicReference, mont:BcfDocument, mont:isAbout (USEC-001 9.4.1)
-    _docker/gaeco/blink-maintenance.ttl  IOF Maintenance 202601 classes, BLINK relations, IFC typing (USEC-001 2.6)
+    _docker/gaeco/mont-bcf.ttl           mont:BcfTopicReference, mont:BcfDocument, mont:isAbout
+    _docker/gaeco/blink-maintenance.ttl  IOF Maintenance 202601 classes, BLINK relations, IFC typing
 
 The files belong to the package: the PlatformConfig Server uploads them from its gaeco/ folder.
 
-Ranges are plain IRIs, not owl:unionOf (USEC-001 9.4.1 asks for unionOf): the InstanceService reads
+Ranges are plain IRIs, not owl:unionOf: the InstanceService reads
 domains and ranges with ``FILTER(isIRI(?range))`` (OntologyParserService), a unionOf is a blank node
 and would be dropped. The union stays as documentation in an
 owl:equivalentClass of mont:BcfTopicTarget, which the parser ignores.
 
-Compact (default): the ranges name the base classes of 9.4.1 (IfcElement, IfcSpace, IfcSystem,
+Compact (default): the ranges name the base classes (IfcElement, IfcSpace, IfcSystem,
 IfcBuilding); the InstanceService widens along rdfs:subClassOf, which the IFC relation TTL carries up
-to IfcRoot since IfcTTL/gaeco-ext AB#9973. --explicit lists every subclass from the class tree of the
-IFC guideline instead (the mont-aas.ttl / mont-bactwin.ttl pattern), for stacks without AB#9973.
+to IfcRoot. --explicit lists every subclass from the class tree of the
+IFC guideline instead (the mont-aas.ttl / mont-bactwin.ttl pattern), for stacks without that class hierarchy.
 """
 
 from __future__ import annotations
@@ -42,7 +42,7 @@ IFC = "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/"
 S223 = "http://data.ashrae.org/standard223#"
 IBPDI_BUILDING = "https://ibpdi.org/ontology/2.0/Building"
 
-# USEC-001 9.4.1: element, space, system, building (IFC and platform building), 223P equipment.
+# What a topic may be about: element, space, system, building (IFC and platform building), 223P equipment.
 IFC_ROOTS = ["IfcElement", "IfcSpace", "IfcSystem", "IfcBuilding"]
 S223_EQUIPMENT = [
     "Equipment", "AirHandlingUnit", "Fan", "Pump", "Damper", "Coil", "HeatingCoil", "CoolingCoil", "Filter",
@@ -147,7 +147,7 @@ def mont_bcf(catalog: dict, all_targets: list[str]) -> str:
 <https://gaeco.ekkodale.com/ontology/mont-bcf>
     a owl:Ontology ;
     rdfs:label "mont BCF extension (bcfMaint)" ;
-    rdfs:comment "Links BCF topics (maintenance requests) of the bcfMaint BCF server to the building objects they are about, via CIDOC CRM P129 is about. Content, status, comments and persons stay in the BCF server (USEC-001 BR-01, BR-11)." ;
+    rdfs:comment "Links BCF topics (maintenance requests) of the bcfMaint BCF server to the building objects they are about, via CIDOC CRM P129 is about. Content, status, comments and persons stay in the BCF server." ;
     dcterms:source <https://github.com/buildingSMART/BCF-API/tree/release_3_0> ;
     dcterms:publisher "ekkodale GmbH" .
 """]
@@ -160,11 +160,11 @@ def mont_bcf(catalog: dict, all_targets: list[str]) -> str:
 mont:BcfDocument a rdfs:Class, owl:Class ;
     rdfs:subClassOf mont:DigitalResource ;
     rdfs:label "BCF Document" ;
-    rdfs:comment "A document of the bcfMaint Document Service, e.g. the proof of a done maintenance (USEC-001 9.5). The file lies in gaeco-s3; linked to the maintenance activity via mont:isAbout." .
+    rdfs:comment "A document of the bcfMaint Document Service, e.g. the proof of a done maintenance. The file lies in gaeco-s3; linked to the maintenance activity via mont:isAbout." .
 
 mont:BcfTopicTarget a owl:Class ;
     rdfs:label "BCF topic target" ;
-    rdfs:comment "Documentation of USEC-001 9.4.1: what a BCF topic may be about. The platform reads the explicit rdfs:range of mont:isAbout below, not this union." ;
+    rdfs:comment "Documentation: what a BCF topic may be about. The platform reads the explicit rdfs:range of mont:isAbout below, not this union." ;
     owl:equivalentClass [ a owl:Class ; owl:unionOf ( ifc:IfcElement ifc:IfcSpace ifc:IfcSystem ifc:IfcBuilding ibpdi:Building s223:Equipment ) ] .
 
 ### Datatype properties (values on the node, keys = guideline property identifiers)
@@ -192,7 +192,7 @@ mont:BcfTopicTarget a owl:Class ;
 # class is listed (see the generator for why not owl:unionOf).
 mont:isAbout a owl:ObjectProperty ;
     rdfs:label "is about" ;
-    rdfs:comment "Links a BCF topic reference to the element, space, system, building or 223P equipment it is about (USEC-001 9.4.1), and a BCF document to the maintenance activity it proves. To be treated as 'P129_is_about' of CIDOC CRM." ;
+    rdfs:comment "Links a BCF topic reference to the element, space, system, building or 223P equipment it is about, and a BCF document to the maintenance activity it proves. To be treated as 'P129_is_about' of CIDOC CRM." ;
     rdfs:domain mont:BcfTopicReference, mont:BcfDocument ;
     rdfs:range maint:MaintenanceActivity,
         {iri_list(all_targets)} .
@@ -214,9 +214,9 @@ def blink_maintenance(all_targets: list[str], elements: list[str]) -> str:
 ### IOF Maintenance 202601 / IOF Core (MIT) - the classes bcfMaint uses
 
 maint:MaintenanceActivity a owl:Class ; rdfs:label "Maintenance Activity" ;
-    rdfs:comment "A maintenance process that happened (BFO process). Written when a request is reported done; actual time = report time (USEC-001 9.5)." .
+    rdfs:comment "A maintenance process that happened (BFO process). Written when a request is reported done; actual time = report time." .
 maint:FailureEvent a owl:Class ; rdfs:label "Failure Event" ;
-    rdfs:comment "The event of a failure, written automatically for a fault request (BR-10)." .
+    rdfs:comment "The event of a failure, written automatically for a fault request." .
 maint:MaintenanceState a owl:Class ; rdfs:label "Maintenance State" .
 maint:FailedState a owl:Class ; rdfs:subClassOf maint:MaintenanceState ; rdfs:label "Failed State" .
 maint:DegradedState a owl:Class ; rdfs:subClassOf maint:MaintenanceState ; rdfs:label "Degraded State" .
@@ -224,7 +224,7 @@ maint:OperatingState a owl:Class ; rdfs:subClassOf maint:MaintenanceState ; rdfs
 maint:MaintenanceWorkOrderRecord a owl:Class ; rdfs:label "Maintenance Work Order Record" .
 core:MaintainableMaterialItem a owl:Class ; rdfs:label "Maintainable Material Item" .
 
-### IFC typing (BLINK proposals, USEC-001 2.6): class-level, so a node keeps one classification.
+### IFC typing (BLINK proposals): class-level, so a node keeps one classification.
 {order} rdfs:subClassOf maint:MaintenanceWorkOrderRecord .
 {task} rdfs:subClassOf ifc:IfcTask .
 {chr(10).join(f"{curie(e)} rdfs:subClassOf core:MaintainableMaterialItem ." for e in elements)}
@@ -237,7 +237,7 @@ core:MaintainableMaterialItem a owl:Class ; rdfs:label "Maintainable Material It
     rdfs:domain maint:FailedState, maint:DegradedState, maint:OperatingState .
 <https://gaeco.ekkodale.com/ontology/blink/MaintenanceActivity/Name> a owl:DatatypeProperty ; rdfs:label "Name" ; rdfs:domain maint:MaintenanceActivity .
 <https://gaeco.ekkodale.com/ontology/blink/MaintenanceActivity/occurredAt> a owl:DatatypeProperty ; rdfs:label "occurred at" ;
-    rdfs:comment "Actual time of the maintenance = time of the done report (USEC-001 9.5, NOTE-014 O3)." ; rdfs:domain maint:MaintenanceActivity .
+    rdfs:comment "Actual time of the maintenance = time of the done report." ; rdfs:domain maint:MaintenanceActivity .
 
 ### Object properties
 
@@ -248,7 +248,7 @@ maint:hasMaintenanceState a owl:ObjectProperty ;
 
 maint:initiates a owl:ObjectProperty ;
     rdfs:label "initiates" ;
-    rdfs:comment "A failure event initiates the failed/degraded state; a maintenance activity the operating state (NOTE-014 O5)." ;
+    rdfs:comment "A failure event initiates the failed/degraded state; a maintenance activity the operating state." ;
     rdfs:domain maint:FailureEvent, maint:MaintenanceActivity ;
     rdfs:range maint:FailedState, maint:DegradedState, maint:OperatingState .
 
@@ -260,13 +260,13 @@ bfo:BFO_0000057 a owl:ObjectProperty ;
 
 blink:requests a owl:ObjectProperty ;
     rdfs:label "requests" ;
-    rdfs:comment "BLINK: the BCF request (link node) requests the maintenance order (IfcTask) created on acceptance (USEC-001 BR-03)." ;
+    rdfs:comment "BLINK: the BCF request (link node) requests the maintenance order (IfcTask) created on acceptance." ;
     rdfs:domain mont:BcfTopicReference ;
     rdfs:range {task} .
 
 blink:realizedBy a owl:ObjectProperty ;
     rdfs:label "realized by" ;
-    rdfs:comment "BLINK: the planned task is realized by the executed maintenance activity (NOTE-014 O6, USEC-001 BR-08)." ;
+    rdfs:comment "BLINK: the planned task is realized by the executed maintenance activity." ;
     rdfs:domain {task} ;
     rdfs:range maint:MaintenanceActivity .
 
@@ -294,7 +294,7 @@ def main() -> None:
     models = ROOT / "_docker" / "gaeco"
     (models / "mont-bcf.ttl").write_text(mont_bcf(catalog, all_targets), encoding="utf-8", newline="\n")
     (models / "blink-maintenance.ttl").write_text(blink_maintenance(all_targets, elements), encoding="utf-8", newline="\n")
-    print(f"mode {'explicit' if explicit else 'compact (AB#9973)'}: mont:isAbout range {len(all_targets)} classes, "
+    print(f"mode {'explicit' if explicit else 'compact'}: mont:isAbout range {len(all_targets)} classes, "
           f"{len(elements)} element typing(s)")
 
 

@@ -36,7 +36,7 @@ export function statusTone(code: string | undefined): string {
 
 /**
  * The status changes a user can make now: the topic's authorization (includeAuthorization) minus the
- * current status. Done needs a proof upload first (BR-08), withdrawal a reason (BR-09).
+ * current status. Done needs a proof upload first, withdrawal a reason.
  */
 export function nextStatuses(catalog: Catalog | undefined, topic: Topic): { label: string; code: string; needsProof: boolean; needsReason: boolean }[] {
   const allowed = topic.authorization?.topic_status ?? []

@@ -24,7 +24,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Gaeco.BcfMaint.Api.Controllers;
 
-/// <summary>Fault report from the node viewer (5.1 steps 1-2, PBI 9997).</summary>
+/// <summary>Fault report from the node viewer.</summary>
 public sealed record FaultReport(
     [property: JsonPropertyName("title")] string Title,
     [property: JsonPropertyName("description")] string? Description,
@@ -66,7 +66,7 @@ public sealed record NodeTicket(
 /// <summary>
 /// The app API of the MFE and the node viewer (<c>/api/...</c>). External BCF clients use the BCF API;
 /// this adds what the BCF API has no place for: the combined fault report with viewpoint, the status change
-/// with comment (BR-09), tickets per graph node, the assigned use cases, the catalog with codes and service status.
+/// with comment, tickets per graph node, the assigned use cases, the catalog with codes and service status.
 /// A node is looked up in the use case the caller names (<c>use_case</c>), or in the first assigned use case that has it.
 /// </summary>
 [ApiController]
@@ -138,7 +138,7 @@ public sealed class AppController(
         return Ok(await projects.ListAsync(includeAuthorization: true, useCaseId, cancellationToken));
     }
 
-    /// <summary>The node, its IFC GlobalId and the BCF project of its building (node viewer, PBI 9997/9999).</summary>
+    /// <summary>The node, its IFC GlobalId and the BCF project of its building (node viewer).</summary>
     [HttpGet("nodes/{nodeId:guid}/context")]
     public async Task<ActionResult<NodeContext>> NodeContextOf(Guid nodeId, [FromQuery(Name = "use_case")] Guid? useCase,
         CancellationToken cancellationToken)
@@ -221,7 +221,7 @@ public sealed class AppController(
         });
     }
 
-    /// <summary>The catalog with codes, for the MFE and the extensions review of administrators (PBI 9986).</summary>
+    /// <summary>The catalog with codes, for the MFE and the extensions review of administrators.</summary>
     [HttpGet("catalog")]
     public IActionResult Catalog() => Ok(new
     {
@@ -247,7 +247,7 @@ public sealed class AppController(
     }
 
     /// <summary>
-    /// Elements, spaces and systems of the building of a project, for the report form of the app (PBI 9997):
+    /// Elements, spaces and systems of the building of a project, for the report form of the app:
     /// name, classification or GlobalId contains <paramref name="q"/>; at most 50.
     /// </summary>
     [HttpGet("projects/{projectId}/elements")]
@@ -275,7 +275,7 @@ public sealed class AppController(
         return matches;
     }
 
-    /// <summary>The requests linked to a graph node in the assigned use cases, or in <c>use_case</c> (node viewer tab Tickets, PBI 9999).</summary>
+    /// <summary>The requests linked to a graph node in the assigned use cases, or in <c>use_case</c> (node viewer tab Tickets).</summary>
     [HttpGet("nodes/{nodeId:guid}/topics")]
     public async Task<ActionResult<IReadOnlyList<NodeTicket>>> NodeTopics(Guid nodeId, [FromQuery(Name = "use_case")] Guid? useCase,
         CancellationToken cancellationToken)
@@ -295,7 +295,7 @@ public sealed class AppController(
 
     /// <summary>
     /// 5.1 step 2: the topic with a viewpoint (camera, snapshot, component with ifc_guid or, without IFC,
-    /// authoring_tool_id = node id and originating_system gaeco, A4) in one transaction, so the link node
+    /// authoring_tool_id = node id and originating_system gaeco) in one transaction, so the link node
     /// gets the element at once.
     /// </summary>
     [HttpPost("projects/{projectId}/reports")]
@@ -332,7 +332,7 @@ public sealed class AppController(
         {
             if (!hasCamera && snapshot is null)
             {
-                // A4 without camera: no viewpoint possible (BCF needs camera or snapshot); the node id travels in reference_links.
+                // Without camera: no viewpoint possible (BCF needs camera or snapshot); the node id travels in reference_links.
                 return [hasComponent ? new Components { Selection = [component] } : null];
             }
 
@@ -351,12 +351,12 @@ public sealed class AppController(
         return Created((string?)null, created);
     }
 
-    /// <summary>Status change from the MFE, e.g. withdrawal with reason (BR-09) or done after the proof upload.</summary>
+    /// <summary>Status change from the MFE, e.g. withdrawal with reason or done after the proof upload.</summary>
     [HttpPost("projects/{projectId}/topics/{topicId}/status")]
     public async Task<ActionResult<Topic_GET>> ChangeStatus(string projectId, string topicId, StatusChange change, CancellationToken cancellationToken) =>
         await topics.SetStatusAsync(projectId, topicId, change.TopicStatus, change.Comment, cancellationToken);
 
-    /// <summary>BCF-XML 3.0/2.1 import (A3, PBI 9993): multipart field <c>file</c> or the raw .bcfzip body.</summary>
+    /// <summary>BCF-XML 3.0/2.1 import: multipart field <c>file</c> or the raw .bcfzip body.</summary>
     [HttpPost("projects/{projectId}/bcfxml")]
     [RequestSizeLimit(209715200)]
     public async Task<ActionResult<ImportReport>> ImportBcfXml(string projectId, CancellationToken cancellationToken)
@@ -394,7 +394,7 @@ public sealed class AppController(
         return Ok(new { url = url.Url, expires_at = url.ExpiresAt });
     }
 
-    /// <summary>Files header from the file references of the building (UC-11), when the report did not bring one.</summary>
+    /// <summary>Files header from the file references of the building, when the report did not bring one.</summary>
     private async Task AttachModelFilesAsync(Guid projectId, Guid topicGuid, CancellationToken cancellationToken)
     {
         var info = HttpContext.RequestServices.GetRequiredService<FilesInformationService>();

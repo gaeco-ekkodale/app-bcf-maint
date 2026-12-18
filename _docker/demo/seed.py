@@ -8,17 +8,18 @@
 # via any medium, is strictly prohibited except as expressly permitted
 # under that license.
 
-"""Demo data of bcfMaint: maintenance requests on ekkodale Headquarter.
+"""Demo data of bcfMaint: maintenance requests on the demo building (Medical Clinic).
 
-Runs through start.bat demo (or start-all.bat) after the core demo seed, see the developer docs
+Runs through start.bat demo after the core demo seed, see the developer docs
 "Demo data of an app".
 
 1. Gives the group Admin write rights in the demo use case on every class bcfMaint writes to the graph
    (bcfmaint-accessrights.json), unless it has them, and waits until the router knows them: it rejects
    a batch with values the use case may not write.
-2. Imports hq-requests.bcfzip into the BCF project of the HQ building, unless every topic of it is
-   there: seven requests in different states (open, accepted, in progress, rejected, withdrawn,
-   closed) on a door, a window, a wall, a room and the building. The topic GUIDs are fixed, so the
+2. Imports requests.bcfzip (written by tools/make_testdata.py) into the BCF project of the building,
+   unless every topic of it is there: seven requests in different states (open, accepted, in progress,
+   rejected, withdrawn, closed) on a door, a window, a wall, a room and the building of
+   Clinic_Architectural.ifc, and on an air handling unit without IFC. The topic GUIDs are fixed, so the
    import never duplicates one.
 3. Waits until the link node of the first request is in the graph.
 """
@@ -33,8 +34,7 @@ import gaeco_demo as g  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 BCFMAINT = os.environ.get("BCFMAINT_URL", "http://bcf-maint-server").rstrip("/")
-BUILDING = "ekkodale Headquarter"
-ARCHIVE = HERE / "hq-requests.bcfzip"
+ARCHIVE = HERE / "requests.bcfzip"
 # The link node of a topic is UUIDv5 over its GUID (BcfVocabulary.NodeIdNamespace).
 NODE_NAMESPACE = uuid.UUID("6b2f4e1a-9c3d-5e7f-8a1b-2c4d6e8f0a13")
 
@@ -55,7 +55,7 @@ def project_of(admin, use_case, building):
             return "wait", f"HTTP {status} {g.short(project)}"
         return project
 
-    return g.wait_until(f"the BCF project of {BUILDING}", attempt)
+    return g.wait_until(f"the BCF project of {g.DEMO_BUILDING}", attempt)
 
 
 def existing_topics(admin, project):
@@ -68,7 +68,7 @@ def existing_topics(admin, project):
 def main():
     admin = g.Admin(["core-use-case", "core-access", "core-instance", "app-bcf-maint"])
     use_case = g.use_case_id(admin)
-    building = g.find_node(admin, use_case, BUILDING, "Building")
+    building = g.find_node(admin, use_case, g.DEMO_BUILDING, "Building")
     g.wait_for_http("the bcfMaint server", f"{BCFMAINT}/health")
 
     g.log(f"Rights of the group {g.ADMIN_GROUP} on the classes bcfMaint writes:")

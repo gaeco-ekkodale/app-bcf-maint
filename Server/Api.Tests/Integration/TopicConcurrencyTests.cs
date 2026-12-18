@@ -54,7 +54,7 @@ public sealed class TopicConcurrencyTests : IAsyncLifetime
     public async Task A_status_change_based_on_an_outdated_read_fails_with_409_and_writes_no_graph_change()
     {
         var report = await _app.As("melder@test", "reporter").PostJsonAsync($"/api/projects/{_project}/reports",
-            new { title = "Tür schließt nicht", ifc_guid = "2q4nLJ1rb158REUD0Q0Dq7" });
+            new { title = "Tür schließt nicht", ifc_guid = "1byTDaqS91rBnWJlv$nnIo" });
         report.StatusCode.ShouldBe(HttpStatusCode.Created, await report.Content.ReadAsStringAsync());
         var topic = Guid.Parse((await report.JsonAsync()).GetProperty("guid").GetString()!);
         var groups = (await _app.OutboxAsync(topic)).Select(m => m.Group).Distinct().Count();

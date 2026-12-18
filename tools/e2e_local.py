@@ -8,18 +8,18 @@
 # via any medium, is strictly prohibited except as expressly permitted
 # under that license.
 
-"""End-to-end test of bcfMaint in local-e2e (PBI 10001, USEC-001 10.2). Standard library only.
+"""End-to-end test of bcfMaint against a local gaeco stack. Standard library only.
 
     python -I tools/e2e_local.py
 
-Needs the local stack with the use case Demo (core demo seed) and the HQ IFC model, bcfMaint started
-(local-e2e start-apps), assigned the use case Demo in PlatformConfig and seeded (tools/seed-bcfmaint.py), and the IFC
-class hierarchy of AB#9973 in the platform ontology.
+Needs the local stack with the use case Demo (core demo seed) and the Medical Clinic with its IFC models,
+bcfMaint started, assigned the use case Demo in PlatformConfig and seeded (tools/seed-bcfmaint.py), and the IFC
+class hierarchy (rdfs:subClassOf) in the platform ontology.
 
-Scenarios: Foundation discovery; 5.1 fault report on the HQ door -> link node, failure event and
-state in the InstanceService; acceptance -> IfcTask + IfcProjectOrder; A9 withdrawal -> cancelled,
-nothing deleted; A3 BCF-XML import -> linked to the elements; E4 re-sent outbox -> no duplicate.
-Done with proof (5.1 steps 7-8) needs a user with the client role bcf-provider of app-bcf-maint:
+Scenarios: Foundation discovery; fault report on a Clinic door -> link node, failure event and
+state in the InstanceService; acceptance -> IfcTask + IfcProjectOrder; withdrawal -> cancelled,
+nothing deleted; BCF-XML import -> linked to the elements; re-sent outbox -> no duplicate.
+Done with proof needs a user with the client role bcf-provider of app-bcf-maint:
 BCFMAINT_E2E_PROVIDER_USER / BCFMAINT_E2E_PROVIDER_PASSWORD; without it these steps are skipped.
 """
 
@@ -40,8 +40,8 @@ BCF = os.environ.get("BCFMAINT_URL", "http://localhost:5720")
 INSTANCE = "http://localhost:5024"
 KEYCLOAK = os.environ.get("GAECO_KEYCLOAK", "http://localhost:9345") + "/realms/gaeco/protocol/openid-connect/token"
 USE_CASE_NAME = os.environ.get("DEMO_USE_CASE", "Demo")
-HQ = "ekkodale Headquarter"
-DOOR, WINDOW = "2q4nLJ1rb158REUD0Q0Dq7", "3ZLJN37iz6fg7jhk10WbJ6"
+BUILDING = "Medical Clinic"
+DOOR, WINDOW = "1byTDaqS91rBnWJlv$nnIo", "0otfaO0qPDAhynjJ6DmgWH"
 MAINT = "https://spec.industrialontologies.org/ontology/maintenance/Maintenance/"
 
 failures: list[str] = []
@@ -125,7 +125,7 @@ def outbox_drained() -> bool:
 
 TOKEN = token()
 
-# 1. Foundation discovery (T10 in the stack)
+# 1. Foundation discovery
 status, versions = http("GET", f"{BCF}/foundation/versions")
 check("versions list foundation 1.1 and bcf 3.0", status == 200 and {(v["api_id"], v["version_id"]) for v in versions["versions"]} >= {("foundation", "1.1"), ("bcf", "3.0")})
 status, auth = http("GET", f"{BCF}/foundation/1.1/auth")
@@ -133,15 +133,15 @@ check("auth discovery points at the stack Keycloak", status == 200 and "realms/g
 status, me = http("GET", f"{BCF}/foundation/1.1/current-user")
 check("current user from the stack token", status == 200 and me.get("id") == "admin", json.dumps(me)[:120])
 
-# 2. The demo use case among those assigned to bcfMaint, and the project of its HQ building
+# 2. The demo use case among those assigned to bcfMaint, and the project of the Medical Clinic
 status, use_cases = http("GET", f"{BCF}/api/use-cases")
 USE_CASE = next((u["id"] for u in use_cases or [] if u.get("name") == USE_CASE_NAME), None)
 check(f"use case {USE_CASE_NAME} assigned to bcfMaint", status == 200 and USE_CASE is not None, json.dumps(use_cases)[:200])
 if not USE_CASE:
     sys.exit(1)
 status, projects = http("GET", f"{BCF}/api/use-cases/{USE_CASE}/projects")
-project = next((p["project_id"] for p in projects or [] if p["name"] == f"{HQ} ({USE_CASE_NAME})"), None)
-check("one BCF project per building, HQ present", status == 200 and project is not None, f"{len(projects or [])} projects")
+project = next((p["project_id"] for p in projects or [] if p["name"] == f"{BUILDING} ({USE_CASE_NAME})"), None)
+check("one BCF project per building, Medical Clinic present", status == 200 and project is not None, f"{len(projects or [])} projects")
 if not project:
     sys.exit(1)
 P = f"{BCF}/bcf/3.0/projects/{project}"
@@ -161,13 +161,13 @@ node = wait_for(lambda: instance(link)[0] == 200 and instance(link)[1], 90)
 check("InstanceService has the link node mont:BcfTopicReference", bool(node), link)
 graph = wait_for(lambda: (g := graph_around(link)) and "isAbout" in g and g, 60) or ""
 check("link node isAbout the door", "mont#isAbout" in graph and "IfcDoor" in graph, graph[:200])
-check("link node carries no status, comment or person (BR-01, BR-11)", "Offen" not in json.dumps(node) and "admin" not in json.dumps(node))
+check("link node carries no status, comment or person", "Offen" not in json.dumps(node) and "admin" not in json.dumps(node))
 event_id = str(uuid.uuid5(NAMESPACE, f"{guid}/failure-event"))
-check("failure event in the graph (BR-10)", bool(wait_for(lambda: instance(event_id)[0] == 200, 60)), event_id)
+check("failure event in the graph", bool(wait_for(lambda: instance(event_id)[0] == 200, 60)), event_id)
 state_id = str(uuid.uuid5(NAMESPACE, f"{guid}/state"))
 check("failed state in the graph", bool(wait_for(lambda: instance(state_id)[0] == 200, 60)), state_id)
 
-# 4. Acceptance -> IfcTask + IfcProjectOrder (BR-03)
+# 4. Acceptance -> IfcTask + IfcProjectOrder
 status, accepted = http("POST", f"{BCF}/api/projects/{project}/topics/{guid}/status", {"topic_status": "Angenommen"})
 check("operator accepts", status == 200 and accepted["topic_status"] == "Angenommen", json.dumps(accepted)[:200])
 task_id = str(uuid.uuid5(NAMESPACE, f"{guid}/task"))
@@ -190,11 +190,11 @@ if provider_user:
     status, done = http("POST", f"{BCF}/api/projects/{project}/topics/{guid}/status", {"topic_status": "Durchgeführt"}, bearer=provider)
     check("provider reports done with proof", status == 200, json.dumps(done)[:200])
     activity_id = str(uuid.uuid5(NAMESPACE, f"{guid}/activity"))
-    check("maintenance activity in the graph (BR-08)", bool(wait_for(lambda: instance(activity_id)[0] == 200, 60)), activity_id)
+    check("maintenance activity in the graph", bool(wait_for(lambda: instance(activity_id)[0] == 200, 60)), activity_id)
 else:
     skip("5.1 steps 7-8 done with proof -> maintenance activity", "no BCFMAINT_E2E_PROVIDER_USER (client role bcf-provider)")
 
-# 6. A9 withdrawal on a second request: cancelled, nothing deleted
+# 6. Withdrawal on a second request: cancelled, nothing deleted
 status, second = http("POST", f"{BCF}/api/projects/{project}/reports", {"title": "E2E Fenster undicht", "topic_type": "Mangel", "ifc_guid": WINDOW})
 second_guid = second["guid"]
 http("POST", f"{BCF}/api/projects/{project}/topics/{second_guid}/status", {"topic_status": "Angenommen"})
@@ -202,11 +202,11 @@ status, withdrawn = http("POST", f"{BCF}/api/projects/{project}/topics/{second_g
 check("withdrawal with reason", status == 200 and withdrawn["topic_status"] == "Zurückgenommen")
 second_task = str(uuid.uuid5(NAMESPACE, f"{second_guid}/task"))
 cancelled = wait_for(lambda: (r := instance(second_task))[0] == 200 and "storniert" in json.dumps(r[1], ensure_ascii=False), 90)
-check("IfcTask status storniert, still present (BR-09)", bool(cancelled))
+check("IfcTask status storniert, still present", bool(cancelled))
 
-# 7. A3 BCF-XML import: topics linked to the HQ elements
+# 7. BCF-XML import: topics linked to the Clinic elements
 sample = (ROOT / "testdata" / "bcfxml" / "valid-3.0.bcfzip").read_bytes()
-body, ctype = multipart("hq.bcfzip", sample, "application/octet-stream")
+body, ctype = multipart("requests.bcfzip", sample, "application/octet-stream")
 status, report = http("POST", f"{BCF}/api/projects/{project}/bcfxml", raw=body, content_type=ctype)
 if status == 200 and report["imported"] == 0 and report["skipped"] == 7:
     check("BCF-XML import (already imported in an earlier run)", True)
@@ -216,7 +216,7 @@ door_topic = "a1b2c3d4-0001-4a00-8000-000000000001"
 door_link = str(uuid.uuid5(NAMESPACE, door_topic))
 check("imported topic linked in the graph", bool(wait_for(lambda: instance(door_link)[0] == 200, 90)), door_link)
 
-# 8. E4: the same change again creates no duplicate (accepting twice keeps one task)
+# 8. The same change again creates no duplicate (accepting twice keeps one task)
 http("POST", f"{BCF}/api/projects/{project}/topics/{guid}/status", {"topic_status": "Angenommen"})
 check("outbox drained", bool(wait_for(outbox_drained, 60)))
 

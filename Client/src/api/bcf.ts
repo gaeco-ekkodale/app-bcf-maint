@@ -87,9 +87,9 @@ export interface CatalogItem {
   code: string
   label: string
   description?: string
-  /** topic_type: a fault, creates a failure event and state (BR-10). */
+  /** topic_type: a fault, creates a failure event and state. */
   failure?: boolean
-  /** topic_type: acceptance creates the order (not for information, A6). */
+  /** topic_type: acceptance creates the order (not for information). */
   creates_order?: boolean
   open?: boolean
   initial?: boolean
@@ -173,7 +173,7 @@ export const bcfApi = {
     api.get<DocumentReference[]>(bcf(`/projects/${project}/topics/${topic}/document_references`)),
   events: (project: string, topic: string) => api.get<TopicEvent[]>(bcf(`/projects/${project}/topics/${topic}/events?$orderby=date desc`)),
 
-  /** Proof upload (9.5): the document plus a document reference by document_guid. */
+  /** Proof upload: the document plus a document reference by document_guid. */
   uploadProof: async (project: string, topic: string, file: File, description: string) => {
     const form = new FormData()
     form.append('file', file, file.name)

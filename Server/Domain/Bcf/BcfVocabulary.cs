@@ -44,9 +44,9 @@ public static class BcfVocabulary
     public static readonly Guid NodeIdNamespace = Guid.Parse("6b2f4e1a-9c3d-5e7f-8a1b-2c4d6e8f0a13");
 
     /// <summary>
-    /// The graph node id of a topic: UUIDv5 over its guid (USEC-001 2.5). Every node bcfMaint derives
+    /// The graph node id of a topic: UUIDv5 over its guid. Every node bcfMaint derives
     /// from the topic (failure event, state, task, order, activity, proof) has its own suffix, so writing
-    /// the same transition twice hits the same nodes (E4, BR-03, BR-08).
+    /// the same transition twice hits the same nodes.
     /// </summary>
     public static Guid TopicNodeId(Guid topicGuid) => Uuid.V5(NodeIdNamespace, topicGuid.ToString("D"));
 
@@ -93,7 +93,7 @@ public sealed class MaintenanceVocabulary
     private const string BlinkProperties = "https://gaeco.ekkodale.com/ontology/blink/";
     private const string Gaeco = "https://gaeco.ekkodale.com/ontology/";
 
-    /// <summary>Who writes ② IfcTask + IfcProjectOrder on acceptance (USEC-001 9.5): bcfMaint or the maintenance app (A8).</summary>
+    /// <summary>Who writes ② IfcTask + IfcProjectOrder on acceptance: bcfMaint or the maintenance app.</summary>
     public OrderWriter OrderWriter { get; set; } = OrderWriter.BcfMaint;
 
     public string TaskClass { get; set; } = Ifc + "IfcTaskMAINTENANCE";
@@ -141,6 +141,6 @@ public enum OrderWriter
     /// <summary>bcfMaint writes IfcTask + IfcProjectOrder on acceptance.</summary>
     BcfMaint,
 
-    /// <summary>A maintenance app reacts to the acceptance (A8); bcfMaint links to the IfcTask it finds.</summary>
+    /// <summary>A maintenance app reacts to the acceptance; bcfMaint links to the IfcTask it finds.</summary>
     MaintenanceApp,
 }
